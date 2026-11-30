@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CLINIC, DOCS } from "@/lib/content";
+import { HealthBoard } from "./health-board";
 import { getNotices, getPosts, getPress, HEALTH_ORDER, TRACK_LABEL } from "@/lib/cms";
 import { Btn, Card, Eyebrow, Faq, Grid, H2, Section, Table, TrackCards, Visit } from "./ui";
 
@@ -217,6 +218,14 @@ export async function Column() {
   );
 }
 
+/* 전체 탭에서 한 분야만 연달아 나오지 않도록 분야를 번갈아 배열(분야 안의 순서는 유지) */
+function mixByTrack(posts: { slug: string; track: string; title: string }[]) {
+  const groups = HEALTH_ORDER.map((k) => posts.filter((p) => p.track === k));
+  const out: { slug: string; track: string; title: string }[] = [];
+  for (let i = 0; groups.some((g) => i < g.length); i++) for (const g of groups) if (g[i]) out.push({ slug: g[i].slug, track: g[i].track, title: g[i].title });
+  return out;
+}
+
 export async function Health() {
   const [posts, notices] = await Promise.all([getPosts(), getNotices()]);
   return (
@@ -224,16 +233,14 @@ export async function Health() {
       <section className="hero" style={{ background: "var(--tint)" }}><div className="wrap">
         <div className="txt"><Eyebrow>건강정보</Eyebrow><h1 className="h1" style={{ fontSize: 40 }}>환자가 자주 묻는 질문에 의료진이 답합니다</h1>
           <p className="lead">수면·어지럼증·성장·코·귀·목 여섯 분야의 질문형 콘텐츠와 공지사항을 한곳에 모았습니다. 모든 의학 내용은 의료진 검토 후 공개합니다.</p>
-          <div className="tabs">{HEALTH_ORDER.map((k) => <a className="tab" key={k} href={`#${k}`}>{TRACK_LABEL[k]}</a>)}<a className="tab" href="#notice">공지사항</a></div></div>
+          <div className="tabs"><a className="tab" href="#qa">건강 Q&amp;A</a><a className="tab" href="#notice">공지사항</a></div></div>
         <div className="pic"><img src="/img/hero_health.jpg" alt="의료진이 건강정보를 검토하는 장면" width={1536} height={1024} fetchPriority="high" /></div>
       </div></section>
-      {HEALTH_ORDER.map((k, i) => {
-        const list = posts.filter((p) => p.track === k); if (!list.length) return null;
-        return <Section key={k} id={k} alt={i % 2 === 1}><H2>{TRACK_LABEL[k]} 건강정보</H2>
-          <Grid cols={4}>{list.map((p) => <Link className="q" key={p.slug} href={`/health/${p.slug}/`}><span className="tag">{TRACK_LABEL[p.track]}</span><h3>Q. {p.title}</h3></Link>)}</Grid></Section>;
-      })}
-      <Section id="notice"><H2>공지사항</H2><Table head={["날짜", "구분", "제목"]} rows={notices.map((n) => [n.published_at, n.category, n.title])} /></Section>
-      <Section alt><H2>관련 진료로 이동</H2><TrackCards /></Section>
+      <Section id="qa"><H2>건강 Q&amp;A</H2>
+        <HealthBoard rows={mixByTrack(posts)} order={[...HEALTH_ORDER]} labels={TRACK_LABEL} />
+      </Section>
+      <Section id="notice" alt><H2>공지사항</H2><Table head={["날짜", "구분", "제목"]} rows={notices.map((n) => [n.published_at, n.category, n.title])} /></Section>
+      <Section><H2>관련 진료로 이동</H2><TrackCards /></Section>
     </>
   );
 }

@@ -323,3 +323,37 @@ a.press-card:hover .press-img img { transform: scale(1.04); }
 @media (max-width: 1024px) { .loc { grid-template-columns: 1fr; gap: 32px; } .loc-ways { grid-template-columns: 1fr; margin-top: 36px; } }
 @media (max-width: 640px) { .loc-map iframe { aspect-ratio: 4 / 3; } .loc-info h2 { font-size: 24px; margin-bottom: 20px; } .loc-tel { font-size: 34px; } .loc-way { padding: 22px 20px; } .loc-way dl > div { grid-template-columns: 84px 1fr; } }
 .ftr .c .rv { display: block; margin-bottom: 8px; font-size: 13px; color: rgba(255,255,255,.8); }
+
+/* 건강정보 목록(탭 + 한 줄 목록) */
+.hb-tabs { display: flex; gap: 4px; padding: 8px; border-radius: 999px; background: #e6ebf1; margin-bottom: 36px; }
+.hb-tabs button { flex: 1 1 0; min-height: 48px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 16px; font-weight: 700; color: var(--brand); cursor: pointer; white-space: nowrap; }
+.hb-tabs button:hover { background: rgba(255,255,255,.6); }
+.hb-tabs button.on { background: var(--brand); color: #fff; }
+.hb-head, .hb-list li { display: grid; grid-template-columns: 72px 110px minmax(0, 1fr) 96px; align-items: center; }
+.hb-head { border-top: 2px solid var(--brand); background: #f1f4f8; font-size: 14px; font-weight: 600; color: var(--ink2); padding: 14px 0; text-align: center; }
+.hb-list { list-style: none; margin: 0; padding: 0; }
+.hb-list li { border-bottom: 1px solid var(--line); min-height: 58px; }
+.hb-list li[hidden] { display: none; }
+.hb-list li:hover { background: #fafbfd; }
+.hb-list .no { text-align: center; font-size: 15px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.hb-list .cat { text-align: center; font-size: 15px; font-weight: 700; color: var(--brand); }
+.hb-list .ttl { padding: 16px 12px; font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+.hb-list .ttl:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.hb-list .go { justify-self: center; padding: 5px 16px; border-radius: 999px; border: 1px solid var(--brand); color: var(--brand); font-size: 13px; font-weight: 600; background: #fff; }
+.hb-list .go:hover { background: var(--brand); color: #fff; }
+.hb-page { display: flex; justify-content: center; gap: 6px; margin-top: 32px; flex-wrap: wrap; }
+.hb-page button { min-width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink2); cursor: pointer; }
+.hb-page button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.hb-page button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 640px) {
+  .hb-tabs { border-radius: 16px; overflow-x: auto; gap: 2px; padding: 6px; margin-bottom: 20px; scrollbar-width: none; }
+  .hb-tabs::-webkit-scrollbar { display: none; }
+  .hb-tabs button { flex: 0 0 auto; padding: 0 16px; min-height: 44px; font-size: 15px; border-radius: 12px; }
+  .hb-head { display: none; }
+  .hb-list { border-top: 2px solid var(--brand); }
+  .hb-list li { grid-template-columns: 56px minmax(0, 1fr); }
+  .hb-list .no, .hb-list .go { display: none; }
+  .hb-list .cat { font-size: 13px; }
+  .hb-list .ttl { font-size: 16px; padding: 15px 8px 15px 0; }
+  .hb-page button { min-width: 36px; height: 36px; }
+}
