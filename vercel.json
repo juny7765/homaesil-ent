@@ -1,0 +1,176 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "homaesilsleep.com"
+        }
+      ],
+      "destination": "https://homaesilent.com/sleep/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.homaesilsleep.com"
+        }
+      ],
+      "destination": "https://homaesilent.com/sleep/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/introduction",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/introduction/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about/contact",
+      "destination": "/about/location/",
+      "permanent": true
+    },
+    {
+      "source": "/about/contact/",
+      "destination": "/about/location/",
+      "permanent": true
+    },
+    {
+      "source": "/view",
+      "destination": "/about/tour/",
+      "permanent": true
+    },
+    {
+      "source": "/view/",
+      "destination": "/about/tour/",
+      "permanent": true
+    },
+    {
+      "source": "/sleep_disorder",
+      "destination": "/sleep/",
+      "permanent": true
+    },
+    {
+      "source": "/sleep_disorder/",
+      "destination": "/sleep/",
+      "permanent": true
+    },
+    {
+      "source": "/growthclinic",
+      "destination": "/growth/",
+      "permanent": true
+    },
+    {
+      "source": "/growthclinic/",
+      "destination": "/growth/",
+      "permanent": true
+    },
+    {
+      "source": "/hearingloss",
+      "destination": "/ent/ear/",
+      "permanent": true
+    },
+    {
+      "source": "/hearingloss/",
+      "destination": "/ent/ear/",
+      "permanent": true
+    },
+    {
+      "source": "/neckdisease",
+      "destination": "/ent/throat/",
+      "permanent": true
+    },
+    {
+      "source": "/neckdisease/",
+      "destination": "/ent/throat/",
+      "permanent": true
+    },
+    {
+      "source": "/rhinitis_and_sinusitis",
+      "destination": "/ent/nose/",
+      "permanent": true
+    },
+    {
+      "source": "/rhinitis_and_sinusitis/",
+      "destination": "/ent/nose/",
+      "permanent": true
+    },
+    {
+      "source": "/pediatric-care",
+      "destination": "/ent/",
+      "permanent": true
+    },
+    {
+      "source": "/pediatric-care/",
+      "destination": "/ent/",
+      "permanent": true
+    },
+    {
+      "source": "/brainbody-2",
+      "destination": "/dizziness/brainbody/",
+      "permanent": true
+    },
+    {
+      "source": "/brainbody-2/",
+      "destination": "/dizziness/brainbody/",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/news/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "destination": "/health/#notice",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "destination": "/health/#notice",
+      "permanent": true
+    },
+    {
+      "source": "/announcement",
+      "destination": "/health/#notice",
+      "permanent": true
+    },
+    {
+      "source": "/announcement/",
+      "destination": "/health/#notice",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
