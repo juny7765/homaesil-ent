@@ -357,3 +357,15 @@ a.press-card:hover .press-img img { transform: scale(1.04); }
   .hb-list .ttl { font-size: 16px; padding: 15px 8px 15px 0; }
   .hb-page button { min-width: 36px; height: 36px; }
 }
+
+/* 비급여 진료비용 안내 */
+.fee-note { margin: 0 0 8px; padding-left: 20px; font-size: 16px; line-height: 1.8; color: var(--ink2); max-width: 900px; }
+.fee { margin-top: 44px; max-width: 900px; }
+.fee-h { font-size: 22px; font-weight: 700; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--brand); }
+.fee-h::before { display: none; }
+.fee .tbl td:last-child, .fee .tbl th:last-child { width: 34%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fee .tbl td { font-size: 16px; }
+.fee-foot { margin: 28px 0 20px; font-size: 15px; color: var(--mute); }
+@media (max-width: 640px) { .fee .tbl td:last-child, .fee .tbl th:last-child { white-space: normal; width: 40%; } .fee .tbl td { font-size: 15px; } .fee-h { font-size: 19px; } }
+@media (max-width: 640px) { .fee .tbl table { table-layout: fixed; width: 100%; min-width: 0; } .fee .tbl td, .fee .tbl th { white-space: normal !important; word-break: keep-all; overflow-wrap: anywhere; } }
+.fee .tbl th:first-child, .fee .tbl td:first-child { width: 64%; } .fee .tbl td:last-child, .fee .tbl th:last-child { width: 36%; }

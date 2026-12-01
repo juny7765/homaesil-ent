@@ -53,7 +53,7 @@ export function Faq({ items, reviewer }: { items: [string, string][]; reviewer?:
     </>
   );
 }
-export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+export function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   return <div className="tbl"><table><thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
 }
 export function Chips({ items }: { items: [string, string][] }) {

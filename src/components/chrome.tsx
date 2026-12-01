@@ -46,7 +46,7 @@ export function Footer({ review }: { review?: string }) {
           대표원장 이유재
         </div>
         <div className="l">{ORDER.map((k) => <Link key={k} href={TRACKS[k].url}>{TRACKS[k].name}</Link>)}</div>
-        <div className="l">{[...ABOUT_SUB, ...COMMON].map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}<Link href="/privacy/">개인정보처리방침</Link></div>
+        <div className="l">{[...ABOUT_SUB, ...COMMON].map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}<Link href="/fees/">비급여 진료비용 안내</Link><Link href="/privacy/">개인정보처리방침</Link></div>
         <div className="c">{review && <span className="rv">의학 정보 검토 {review}</span>}© {new Date().getFullYear()} {CLINIC.name}. 이 사이트의 의학 정보는 진료를 대신하지 않으며, 증상이 있으면 의료진 진료를 받으시기 바랍니다.</div>
       </div>
     </footer>

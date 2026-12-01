@@ -239,7 +239,7 @@ export async function Health() {
       <Section id="qa"><H2>건강 Q&amp;A</H2>
         <HealthBoard rows={mixByTrack(posts)} order={[...HEALTH_ORDER]} labels={TRACK_LABEL} />
       </Section>
-      <Section id="notice" alt><H2>공지사항</H2><Table head={["날짜", "구분", "제목"]} rows={notices.map((n) => [n.published_at, n.category, n.title])} /></Section>
+      <Section id="notice" alt><H2>공지사항</H2><Table head={["날짜", "구분", "제목"]} rows={notices.map((n, i) => [n.published_at, n.category, n.category === "비급여" && i === notices.findIndex((x) => x.category === "비급여") ? <Link key={n.id} href="/fees/" style={{ color: "var(--brand)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>{n.title}</Link> : n.title])} /></Section>
       <Section><H2>관련 진료로 이동</H2><TrackCards /></Section>
     </>
   );
