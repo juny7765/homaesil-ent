@@ -249,9 +249,9 @@ export function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[
   return (
     <>
       <section className="hero sub"><div className="wrap" style={{ flexDirection: "column", alignItems: "flex-start", gap: 16 }}>
-        <nav className="crumb" aria-label="현재 위치"><Link href="/">홈</Link><span>›</span><Link href="/health/">건강정보</Link><span>›</span><b>{TRACK_LABEL[post.track]}</b></nav>
-        <Eyebrow>{TRACK_LABEL[post.track]} 건강정보</Eyebrow>
-        <h1 className="h1 sm">Q. {post.title}</h1>
+        <nav className="crumb" aria-label="현재 위치"><Link href="/">홈</Link><span>›</span>{post.track === "column" ? <Link href="/column/">칼럼</Link> : <><Link href="/health/">건강정보</Link><span>›</span><b>{TRACK_LABEL[post.track]}</b></>}</nav>
+        <Eyebrow>{post.track === "column" ? "의료진 칼럼" : `${TRACK_LABEL[post.track]} 건강정보`}</Eyebrow>
+        <h1 className="h1 sm">{post.track === "column" ? post.title : `Q. ${post.title}`}</h1>
         <div className="answer" style={{ maxWidth: 820 }}>{post.summary}</div>
       </div></section>
       <Section><div className="prose" dangerouslySetInnerHTML={{ __html: post.body }} />
