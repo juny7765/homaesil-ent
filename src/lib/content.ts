@@ -110,5 +110,5 @@ export const CLINIC = {
   address: "경기도 수원시 권선구 호매실로 104번길 24-43 중앙 파크뷰 A동 4층",
   email: "hyonseient@naver.com",
   hours: ["월~금 09:00–19:30 (소아과 ~18:30)", "토 09:00–14:00 (소아과 ~13:00)", "2·4주 일요일·공휴일 09:00–13:00", "점심 13:00–14:00"],
-  site: process.env.NEXT_PUBLIC_SITE_URL || "https://homaesilent.com",
+  site: "https://homaesilent.com", /* 도메인 연결 완료(2026-12-02). 미리보기 주소가 사이트맵·대표 주소에 들어가지 않도록 고정 */
 };
