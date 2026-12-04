@@ -2367,12 +2367,12 @@
       [
        "병력",
        "징후 시작 시기·성장 속도·가족력",
-       "/img/exam_step1.jpg"
+       "/img/proc_gconsult.jpg"
       ],
       [
        "진찰",
        "2차 성징 단계 확인",
-       "/img/exam_step1.jpg"
+       "/img/proc_gconsult.jpg"
       ],
       [
        "골연령 검사",
@@ -2382,12 +2382,12 @@
       [
        "성호르몬 검사",
        "혈액 검사로 황체화호르몬(LH)·난포자극호르몬(FSH) 농도 측정",
-       "/img/proc_bloodtest.jpg"
+       "/img/proc_gblood.jpg"
       ],
       [
        "GnRH 자극검사",
        "LHRH 주입 후 30·45·60·90분 추가 채혈, 총 1시간 30분~2시간 소요",
-       "/img/proc_bloodtest.jpg"
+       "/img/proc_gblood.jpg"
       ]
      ],
      "treat": [
@@ -2407,7 +2407,7 @@
        "치료 기대 효과",
        "수개월 내 성호르몬 농도 정상화와 2차 성징 진행 억제, 성장 기간 연장 — 개인차가 있어 결과를 미리 약속하지는 않습니다",
        null,
-       "/img/exam_step5.jpg"
+       "/img/proc_gresult.jpg"
       ]
      ],
      "faq": [
@@ -2473,17 +2473,17 @@
       [
        "골연령 X-ray + AI 판독",
        "왼손 촬영 후 VUNO Med-BoneAge로 뼈 나이 분석",
-       "/img/exam_step5.jpg"
+       "/img/proc_gboneage.jpg"
       ],
       [
        "혈액 검사·초음파",
        "성장·갑상선 호르몬 혈액 검사, 성조숙증 의심 시 초음파 무통 검사",
-       "/img/proc_bloodtest.jpg"
+       "/img/proc_gblood.jpg"
       ],
       [
        "결과 설명",
        "골연령 당일, 혈액 검사 3~5일 후",
-       "/img/exam_step5.jpg"
+       "/img/proc_gresult.jpg"
       ]
      ],
      "prep": [
@@ -2686,7 +2686,7 @@
       [
        "동반 질환 검사",
        "혈액 검사(이상지질혈증·지방간·당뇨 전단계) · 성조숙증 평가",
-       "/img/proc_bloodtest.jpg"
+       "/img/proc_gblood.jpg"
       ],
       [
        "단계적 관리 계획",
@@ -2696,7 +2696,7 @@
       [
        "추적",
        "1~3개월마다 체중·BMI·동반 질환 재평가",
-       "/img/exam_step5.jpg"
+       "/img/proc_gresult.jpg"
       ]
      ],
      "treat": [
@@ -2704,7 +2704,7 @@
        "식습관 개선 · 운동습관 형성",
        "성장에 필요한 영양소 공급 식단, 주 3회 이상 운동 유도",
        null,
-       "/img/exam_step1.jpg"
+       "/img/proc_gconsult.jpg"
       ],
       [
        "단계적·맞춤 관리",
