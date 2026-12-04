@@ -79,7 +79,7 @@ export function SubTemplate({ track, page, url, parent }: { track: TrackKey; pag
 
       {(kind === "A" || kind === "D") && <Section alt={alt()}><H2 sub="2개 이상 해당하면 진료를 권합니다">{kind === "A" ? "이런 증상이 있다면 확인해 보세요" : "보호자가 확인할 신호"}</H2><Check items={d.check} /></Section>}
       {kind === "H" && <Section alt={alt()}><H2>어떤 질환이 있나요?</H2><Grid cols={3}>{(d.hub as (string | undefined)[][]).map(([a, b, im]) => <Card key={a} title={a!} body={b!} href={hubHref(a!)} icon img={im} />)}</Grid></Section>}
-      {kind === "A" && <Section alt={alt()}><H2>{d.cause_t}</H2><Grid cols={3}>{(d.cause as [string, string, string?][]).map(([a, b, im]) => im ? <Card key={a} title={a} body={b} img={im} /> : <div className="plain" key={a}><h3>{a}</h3><p>{b}</p></div>)}</Grid></Section>}
+      {kind === "A" && <Section alt={alt()}><H2>{d.cause_t}</H2><Grid cols={(d.cause as string[][]).length === 4 && (d.cause as string[][])[0][2] ? 4 : 3}>{(d.cause as [string, string, string?][]).map(([a, b, im]) => im ? <Card key={a} title={a} body={b} img={im} /> : <div className="plain" key={a}><h3>{a}</h3><p>{b}</p></div>)}</Grid></Section>}
       {kind === "B" && <Section alt={alt()}><H2>어떤 경우에 받나요?</H2><Check items={d.when} /></Section>}
       {kind === "C" && <Section alt={alt()}><H2>누구에게 해당하나요?</H2><Check items={d.who} /></Section>}
       {kind === "D" && <Section alt={alt()}><H2>진료 범위와 연계</H2><Grid cols={Math.min(d.scope.length, 4) as 2 | 3 | 4}>{(d.scope as [string, string, string][]).map(([a, b, h]) => <Card key={a} title={a} body={b} href={href(h)} />)}</Grid></Section>}
