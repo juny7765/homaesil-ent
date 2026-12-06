@@ -65,7 +65,7 @@ export function Doctors({ track, slug }: { track: TrackKey; slug: string }) {
     <div className="docs">
       {doctorsFor(track, slug).map((d) => (
         <div className="doc" key={d.key}>
-          <img src={`/img/doc_${d.key}.jpg`} alt={`${d.name} 프로필`} width={140} height={196} loading="lazy" />
+          <img src={`/img/doc_${d.key}.webp`} alt={`${d.name} 프로필`} width={140} height={196} loading="lazy" />
           <div><b>{d.name}</b><div className="spec">{d.spec}</div><ul>{d.lines.slice(0, 2).map((l) => <li key={l}>{l}</li>)}</ul><Link className="lnk" href="/about/#doctors">의료진 소개와 진료 일정 →</Link></div>
         </div>
       ))}

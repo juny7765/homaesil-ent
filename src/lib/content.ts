@@ -104,6 +104,10 @@ export const REVIEWER: Record<TrackKey, string> = {
   sleep: "박중수 원장(이비인후과 전문의)", dizziness: "이유재 대표원장(이비인후과 전문의)",
   growth: "김수현 원장(소아청소년과 전문의)", ent: "이유재 대표원장(이비인후과 전문의)",
 };
+export const MAPS = {
+  kakao: "https://place.map.kakao.com/1386623615",
+  naver: "https://map.naver.com/p/search/" + encodeURIComponent("호매실연세이비인후과"),
+};
 export const CLINIC = {
   name: "호매실연세이비인후과",
   tel: "031-293-7582",

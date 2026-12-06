@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CLINIC, DOCS } from "@/lib/content";
+import { CLINIC, DOCS, MAPS } from "@/lib/content";
 import { HealthBoard } from "./health-board";
 import { getNotices, getPosts, getPress, HEALTH_ORDER, TRACK_LABEL } from "@/lib/cms";
 import { Btn, Card, Eyebrow, Faq, Grid, H2, Section, Table, TrackCards, Visit } from "./ui";
@@ -28,12 +28,12 @@ export async function About() {
         <div className="txt"><Eyebrow>병원소개</Eyebrow>
           <h1 className="h1" style={{ fontSize: 40 }}>호매실연세이비인후과의원은<br />이비인후과 전문의 2인과<br />소아청소년과 전문의가 진료합니다.</h1>
           <div className="actions"><Btn href="/visit/" kind="s">진료·방문안내</Btn></div></div>
-        <div className="pic"><img src="/img/hero_about.jpg" alt="호매실연세이비인후과 접수·대기 공간" width={1536} height={1024} fetchPriority="high" /></div>
+        <div className="pic"><img src="/img/hero_about.webp" alt="호매실연세이비인후과 접수·대기 공간" width={1536} height={1024} fetchPriority="high" /></div>
       </div></section>
       <Section id="doctors"><H2>진료하는 의료진</H2>
         <div className="docs2">{(Object.keys(DOCS) as (keyof typeof DOCS)[]).map((k) => { const d = DOCS[k]; return (
           <div className="doc2" key={k}>
-            <img src={`/img/doc_${k}.jpg`} alt={`${d.name} 프로필`} width={480} height={600} loading="lazy" />
+            <img src={`/img/doc_${k}.webp`} alt={`${d.name} 프로필`} width={480} height={600} loading="lazy" />
             <div className="body">
               <b>{d.name}</b><div className="spec">{d.spec}</div><div className="tr">담당 · {d.tracks}</div>
               <ul>{d.lines.map((l) => <li key={l}>{l}</li>)}</ul>
@@ -68,7 +68,7 @@ export function VisitPage() {
         <div className="txt"><Eyebrow>진료 및 방문안내</Eyebrow><h1 className="h1" style={{ fontSize: 40 }}>진료시간 · 예약 · 오시는 길</h1>
           <p className="lead">어떤 클리닉으로 오시든 진료시간·위치·주차·문의 방법은 같습니다.</p>
           <div className="actions"><Btn href={`tel:${CLINIC.tel.replace(/-/g, "")}`}>전화 {CLINIC.tel}</Btn><Btn href="#booking" kind="s">네이버 예약</Btn><Btn href="#map" kind="s">길찾기</Btn></div></div>
-        <div className="pic"><img src="/img/hero_visit.jpg" alt="접수 안내 장면" width={1536} height={1024} fetchPriority="high" /></div>
+        <div className="pic"><img src="/img/hero_visit.webp" alt="접수 안내 장면" width={1536} height={1024} fetchPriority="high" /></div>
       </div></section>
       <Section><H2>진료시간과 휴진 안내</H2>
         <Table head={["구분", "이비인후과", "소아청소년과", "비고"]} rows={[["월~금", "09:00 – 19:30", "09:00 – 18:30", "점심 13:00 – 14:00"], ["토요일", "09:00 – 14:00", "09:00 – 13:00", "-"], ["2·4주 일요일 · 공휴일", "09:00 – 13:00", "-", "1·3주 일요일 휴진"], ["수면다원검사", "저녁 내원 ~ 익일 아침", "-", "예약제"]]} />
@@ -113,8 +113,8 @@ export function Tour() {
 
 const LOC = {
   mapQ: "권선구 호매실로 104번길 24-43 중앙 파크뷰",
-  kakao: "https://place.map.kakao.com/1386623615",
-  naver: "https://map.naver.com/p/search/" + encodeURIComponent("호매실연세이비인후과"),
+  kakao: MAPS.kakao,
+  naver: MAPS.naver,
   car: [
     ["내비게이션 검색", "‘호매실연세이비인후과’ 또는 ‘호매실중앙파크뷰’로 검색하세요."],
     ["주소", "경기도 수원시 권선구 호매실로 104번길 24-43 중앙 파크뷰 A동 4층"],
@@ -207,7 +207,7 @@ export async function Column() {
       <section className="hero" style={{ background: "var(--tint)" }}><div className="wrap">
         <div className="txt"><Eyebrow>칼럼</Eyebrow><h1 className="h1" style={{ fontSize: 40 }}>의료진이 전하는 건강 칼럼</h1>
           <p className="lead">자주 묻는 질문을 넘어, 증상과 질환을 조금 더 깊이 있게 풀어 전하는 의료진 칼럼입니다. 모든 내용은 의료진 검토 후 공개합니다.</p></div>
-        <div className="pic"><img src="/img/hero_health.jpg" alt="의료진이 건강 칼럼을 검토하는 장면" width={1536} height={1024} fetchPriority="high" /></div>
+        <div className="pic"><img src="/img/hero_health.webp" alt="의료진이 건강 칼럼을 검토하는 장면" width={1536} height={1024} fetchPriority="high" /></div>
       </div></section>
       <Section>{cols.length
         ? <Grid cols={3}>{cols.map((p) => <Link className="q" key={p.slug} href={`/health/${p.slug}/`}><span className="tag">칼럼</span><h3>{p.title}</h3></Link>)}</Grid>
@@ -234,7 +234,7 @@ export async function Health() {
         <div className="txt"><Eyebrow>건강정보</Eyebrow><h1 className="h1" style={{ fontSize: 40 }}>환자가 자주 묻는 질문에 의료진이 답합니다</h1>
           <p className="lead">수면·어지럼증·성장·코·귀·목 여섯 분야의 질문형 콘텐츠와 공지사항을 한곳에 모았습니다. 모든 의학 내용은 의료진 검토 후 공개합니다.</p>
           <div className="tabs"><a className="tab" href="#qa">건강 Q&amp;A</a><a className="tab" href="#notice">공지사항</a></div></div>
-        <div className="pic"><img src="/img/hero_health.jpg" alt="의료진이 건강정보를 검토하는 장면" width={1536} height={1024} fetchPriority="high" /></div>
+        <div className="pic"><img src="/img/hero_health.webp" alt="의료진이 건강정보를 검토하는 장면" width={1536} height={1024} fetchPriority="high" /></div>
       </div></section>
       <Section id="qa"><H2>건강 Q&amp;A</H2>
         <HealthBoard rows={mixByTrack(posts)} order={[...HEALTH_ORDER]} labels={TRACK_LABEL} />

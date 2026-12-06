@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { IntroSplash } from "./splash";
-import { MAIN, TRACKS, TrackKey, SubPage, href, hubHref, REVIEWER, CLINIC, ORDER } from "@/lib/content";
+import { MAIN, TRACKS, TrackKey, SubPage, href, hubHref, REVIEWER, CLINIC, ORDER, DOCS } from "@/lib/content";
+import { HOME_FAQ } from "@/lib/seo";
 import { PressRail } from "./press-rail";
 import PRESS from "@/data/press.json";
 import fs from "node:fs";
@@ -21,7 +22,7 @@ export function TrackMain({ k }: { k: TrackKey }) {
           <p className="lead">{m.sub}</p>
           <div className="actions"><BookBtn /></div>
         </div>
-        <div className="pic"><img src={`/img/hero_${k}.jpg`} alt={`${t.name} 진료 장면`} width={1152} height={768} fetchPriority="high" /></div>
+        <div className="pic"><img src={`/img/hero_${k}.webp`} alt={`${t.name} 진료 장면`} width={1152} height={768} fetchPriority="high" /></div>
       </div></section>
 
       {m.features && (
@@ -59,8 +60,8 @@ export function SubTemplate({ track, page, url, parent }: { track: TrackKey; pag
   const pic = video ? (
     video[1].startsWith("http")
       ? <iframe className="video" src={video[1].replace("youtu.be/", "www.youtube.com/embed/")} title={video[0]} loading="lazy" allowFullScreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
-      : <div className="poster"><img src={`/img/sub_${slug}.jpg`} alt={`${title} 관련 장면`} width={1152} height={768} /><div className="play"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg></span><span className="cap">▶ {video[0]}</span></div></div>
-  ) : <img src={`/img/sub_${slug}.jpg`} alt={`${title} 관련 장면`} width={1152} height={768} fetchPriority="high" />;
+      : <div className="poster"><img src={`/img/sub_${slug}.webp`} alt={`${title} 관련 장면`} width={1152} height={768} /><div className="play"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg></span><span className="cap">▶ {video[0]}</span></div></div>
+  ) : <img src={`/img/sub_${slug}.webp`} alt={`${title} 관련 장면`} width={1152} height={768} fetchPriority="high" />;
 
   let n = 0; const alt = () => (n++ % 2 === 0);
   const flowTitle = kind === "C" ? "치료는 어떻게 진행되나요?" : "진료·검사는 어떻게 진행되나요?";
@@ -117,13 +118,14 @@ function compareTitle(h: string[] = []) {
 
 export function Intro() {
   return (
+    <>
     <section className="intro2">
       <IntroSplash />
       <h1 className="sr">안녕하세요 호매실연세이비인후과입니다.</h1>
       <div className="grid4">
         {ORDER.map((k, i) => (
           <Link className="tile2" key={k} href={TRACKS[k].url}>
-            <img src={`/img/tile_${k}.jpg`} alt={`${TRACKS[k].name} 진료 장면`} width={1536} height={1024} loading="eager" />
+            <img src={`/img/tile_${k}.webp`} alt={`${TRACKS[k].name} 진료 장면`} width={1536} height={1024} loading="eager" />
             <div className="veil" />
             <div className="t">
               <span className="n">{k === "ent" ? "Specialty Clinic" : `${TRACKS[k].url.replace(/\//g, "")} clinic`}</span>
@@ -135,6 +137,19 @@ export function Intro() {
         ))}
       </div>
     </section>
+    <section className="section homeinfo" id="about-clinic">
+      <div className="wrap stack">
+        <div><h2 className="h2">{CLINIC.name}는 어떤 병원인가요?</h2>
+          <p className="h2sub">수원시 권선구 호매실에 있는 의원입니다. 이비인후과 전문의 2인과 소아청소년과 전문의 1인이 귀·코·목 진료와 수면·어지럼증·성장 클리닉을 한곳에서 진료하며, 검사로 원인을 먼저 확인한 뒤 치료 방향을 함께 정합니다.</p></div>
+        <div className="homeqa">
+          {HOME_FAQ.slice(1).map(([q, a], i) => (
+            <div className="plain" key={q}><h3>{q}</h3><p>{a}</p>{i < ORDER.length && <Link className="more" href={TRACKS[ORDER[i]].url}>{TRACKS[ORDER[i]].name} 자세히 보기 →</Link>}{i === ORDER.length && <Link className="more" href="/visit/">진료·방문 안내 →</Link>}{i === ORDER.length + 1 && <Link className="more" href="/about/location/">오시는길 →</Link>}</div>
+          ))}
+        </div>
+        <p className="homedoc">의료진: {Object.values(DOCS).map((d) => `${d.name}(${d.spec.split(" · ")[0]})`).join(", ")}. <Link href="/about/">의료진 소개 보기 →</Link></p>
+      </div>
+    </section>
+    </>
   );
 }
 export { Icon };

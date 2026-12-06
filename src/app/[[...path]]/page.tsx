@@ -5,7 +5,7 @@ import { Intro, SubTemplate, TrackMain } from "@/components/templates";
 import { About, Column, Equipment, Health, Location, Tour, VisitPage } from "@/components/common-pages";
 import { JsonLd } from "@/components/jsonld";
 import { PAGES, findPage, MAIN, REVIEWER } from "@/lib/content";
-import { clinicLd, faqLd, pageMeta, webPageLd } from "@/lib/seo";
+import { clinicLd, faqLd, pageMeta, webPageLd, physiciansLd, HOME_FAQ, FEED } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -14,15 +14,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ path?: string[] }> }): Promise<Metadata> {
   const { path = [] } = await params; const p = findPage(path); if (!p) return {};
   const m = pageMeta(p);
-  return { title: m.title, description: m.description, alternates: { canonical: m.url }, openGraph: { title: m.title, description: m.description, url: m.url, images: [ogImage(p)] } };
+  return { title: m.title, description: m.description, alternates: { canonical: m.url, types: FEED }, openGraph: { title: m.title, description: m.description, url: m.url, images: [{ url: ogImage(p), width: 1200, height: 675 }] } };
 }
 function ogImage(p: ReturnType<typeof findPage>) {
-  if (!p) return "/img/hero_about.jpg";
-  if (p.type === "main") return `/img/hero_${p.track}.jpg`;
-  if (p.type === "sub") return `/img/sub_${p.page.slug}.jpg`;
-  if (p.type === "intro" || p.type === "tour" || p.type === "equipment" || p.type === "location") return "/img/hero_about.jpg";
-  if (p.type === "column") return "/img/hero_health.jpg";
-  return `/img/hero_${p.type}.jpg`;
+  if (!p) return "/og/hero_about.jpg";
+  if (p.type === "main") return `/og/hero_${p.track}.jpg`;
+  if (p.type === "sub") return `/og/sub_${p.page.slug}.jpg`;
+  if (p.type === "column" || p.type === "health") return "/og/hero_health.jpg";
+  if (p.type === "visit") return "/og/hero_visit.jpg";
+  return "/og/hero_about.jpg";
 }
 
 export default async function Page({ params }: { params: Promise<{ path?: string[] }> }) {
@@ -30,7 +30,8 @@ export default async function Page({ params }: { params: Promise<{ path?: string
   const p = findPage(path); if (!p) notFound();
   const m = pageMeta(p);
   const ld: object[] = [webPageLd(p, m.title, m.description)];
-  if (p.type === "intro") ld.unshift(clinicLd());
+  if (p.type === "intro") { ld.unshift(clinicLd()); ld.push(...physiciansLd(), faqLd(HOME_FAQ)); }
+  if (p.type === "about") ld.push(...physiciansLd());
   if (p.type === "main") ld.push(faqLd(MAIN[p.track].faq));
   if (p.type === "sub" && p.page.data.faq) ld.push(faqLd(p.page.data.faq));
 
