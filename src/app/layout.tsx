@@ -16,7 +16,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko">
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+        {/* 글꼴 CSS는 화면 표시를 막지 않도록 뒤늦게 적용(기본 글꼴로 먼저 그린 뒤 교체) */}
+        <link id="pf" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var l=document.getElementById("pf");if(!l)return;function on(){l.media="all"}if(l.sheet)on();else l.addEventListener("load",on)})()` }} />
+        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
       </head>
       <body>{children}</body>
     </html>

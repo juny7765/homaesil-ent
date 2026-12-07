@@ -125,7 +125,7 @@ export function Intro() {
       <div className="grid4">
         {ORDER.map((k, i) => (
           <Link className="tile2" key={k} href={TRACKS[k].url}>
-            <img src={`/img/tile_${k}.webp`} alt={`${TRACKS[k].name} 진료 장면`} width={1536} height={1024} loading="eager" />
+            <img src={`/img/tile_${k}.webp`} srcSet={`/img/tile_${k}-768.webp 768w, /img/tile_${k}.webp 1536w`} sizes="(max-width: 900px) 100vw, 50vw" alt={`${TRACKS[k].name} 진료 장면`} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" />
             <div className="veil" />
             <div className="t">
               <span className="n">{k === "ent" ? "Specialty Clinic" : `${TRACKS[k].url.replace(/\//g, "")} clinic`}</span>

@@ -182,17 +182,14 @@ a.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); color: in
 
 /* intro — 풀스크린 4분할 */
 .intro2 { display: flex; flex-direction: column; min-height: calc(100vh - 73px); background: #fff; }
-.splash { position: fixed; inset: 0; z-index: 100; background: #fff; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
-.splash p { position: relative; width: 100%; height: 1.4em; font-size: clamp(22px, 6.6vw, 56px); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); white-space: nowrap; }
-.splash p span { position: absolute; left: 0; right: 0; top: 0; opacity: 0; animation: splash-line 2.8s cubic-bezier(.2,.7,.2,1) both; }
-.splash p span:nth-child(2) { animation-delay: 2.9s; animation-duration: 3s; color: var(--brand); }
-.splash.out { animation: splash-out 1.2s ease-in-out forwards; }
-@keyframes splash-line { 0% { opacity: 0; transform: translateY(18px); } 30% { opacity: 1; transform: none; } 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-12px); } }
-@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
-.intro-page .grid4 { opacity: 0; }
-.intro-ready .intro-page .grid4 { animation: grid-in 1.6s ease both; }
-.intro-page .hdr { opacity: 0; }
-.intro-ready .intro-page .hdr { animation: grid-in 1.2s ease .3s both; }
+.splash { position: fixed; inset: 0; z-index: 100; background: #fff; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; animation: splash-out .5s ease-in-out 1.7s forwards; }
+.splash p { display: flex; flex-direction: column; gap: .15em; font-size: clamp(22px, 6.6vw, 56px); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.splash p span { opacity: 0; animation: splash-line .45s cubic-bezier(.2,.7,.2,1) forwards; }
+.splash p span:nth-child(2) { animation-delay: .25s; color: var(--brand); }
+@keyframes splash-line { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.no-splash .splash { display: none; }
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } }
 @keyframes grid-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
 .intro2 .grid4 { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; background: #fff; min-height: 0; }
 .tile2 { position: relative; display: block; overflow: hidden; min-height: 300px; color: #fff; background: #fff; }
@@ -377,8 +374,6 @@ a.press-card:hover .press-img img { transform: scale(1.04); }
 .homeqa .plain .more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent, #b47a45); }
 .homedoc { font-size: 15px; color: var(--ink2, #4a5568); }
 .homedoc a { font-weight: 600; color: var(--accent, #b47a45); white-space: nowrap; }
-.intro-page .homeinfo { opacity: 0; }
-.intro-ready .intro-page .homeinfo { animation: grid-in 1.2s ease .3s both; }
 .ftr .b .maps { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
 .ftr .b .maps a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .homeqa { grid-template-columns: 1fr; } }
