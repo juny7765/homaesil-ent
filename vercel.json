@@ -171,6 +171,36 @@
       "source": "/author/:slug/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/특화진료",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/특화진료/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%ED%8A%B9%ED%99%94%EC%A7%84%EB%A3%8C",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%ED%8A%B9%ED%99%94%EC%A7%84%EB%A3%8C/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%ed%8a%b9%ed%99%94%ec%a7%84%eb%a3%8c",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%ed%8a%b9%ed%99%94%ec%a7%84%eb%a3%8c/",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
