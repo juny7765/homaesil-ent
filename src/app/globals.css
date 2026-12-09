@@ -186,10 +186,10 @@ a.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); color: in
 .splash p { display: flex; flex-direction: column; gap: .2em; font-size: clamp(24px, 6.6vw, 60px); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); white-space: nowrap; }
 .splash p span { opacity: 0; }
 .splash p span:nth-child(2) { color: var(--brand); }
-/* 시작 신호 뒤: 첫 줄 0~0.8초, 둘째 줄 0.9~1.7초, 머무름, 3.1초부터 0.9초 동안 막이 걷힘 */
-.splash-go .splash { animation: splash-out .9s ease-in-out 3.1s forwards; }
-.splash-go .splash p span { animation: splash-line .8s cubic-bezier(.2,.7,.2,1) forwards; }
-.splash-go .splash p span:nth-child(2) { animation-delay: .9s; }
+/* 시작 신호 뒤: 첫 줄 0~0.3초(빠르게), 0.5초 뒤 둘째 줄 0.5~1.2초, 머무름, 2.7초부터 0.9초 동안 막이 걷힘 */
+.splash-go .splash { animation: splash-out .9s ease-in-out 2.7s forwards; }
+.splash-go .splash p span { animation: splash-line .3s ease-out forwards; }
+.splash-go .splash p span:nth-child(2) { animation-duration: .7s; animation-timing-function: cubic-bezier(.2,.7,.2,1); animation-delay: .5s; }
 @keyframes splash-line { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes splash-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 .no-splash .splash { display: none; }
