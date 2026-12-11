@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CLINIC, DOCS, MAPS } from "@/lib/content";
 import { HealthBoard } from "./health-board";
+import { Toc } from "./toc";
 import { colThumb, getNotices, getPosts, getPress, HEALTH_ORDER, TRACK_LABEL } from "@/lib/cms";
 import { Btn, Card, Eyebrow, Faq, Grid, H2, Section, Table, TrackCards, Visit } from "./ui";
 
@@ -247,6 +248,11 @@ export async function Health() {
 
 export function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[number] }) {
   const th = post.track === "column" ? colThumb(post.slug) : null;
+  // 칼럼: 본문 소제목(h2)에 번호 id를 달아 왼쪽 목차와 연결
+  const toc: { id: string; text: string }[] = [];
+  const body = post.track !== "column" ? post.body : post.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, t: string) => {
+    const id = `s${toc.length + 1}`; toc.push({ id, text: t.replace(/<[^>]+>/g, "").trim() }); return `<h2 id="${id}">${t}</h2>`;
+  });
   return (
     <>
       <section className="hero sub"><div className="wrap" style={{ flexDirection: "column", alignItems: "flex-start", gap: 16 }}>
@@ -255,8 +261,14 @@ export function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[
         <h1 className="h1 sm">{post.track === "column" ? post.title : `Q. ${post.title}`}</h1>
         <div className="answer" style={{ maxWidth: 820 }}>{post.summary}</div>
       </div></section>
-      <Section>{th && <img className="col-hero" src={th.src} alt={post.title} width={1200} height={675} fetchPriority="high" />}<div className="prose" dangerouslySetInnerHTML={{ __html: post.body }} />
-        {post.link && <div className="actions"><Btn href={post.link}>관련 진료 페이지 보기</Btn><Btn href="/visit/" kind="s">진료 예약·문의</Btn></div>}
+      <Section>
+        <div className={toc.length > 1 ? "col-layout" : undefined}>
+          {toc.length > 1 && <Toc items={toc} />}
+          <div className="col-main">
+            {th && <img className="col-hero" src={th.src} alt={post.title} width={1200} height={675} fetchPriority="high" />}<div className="prose" dangerouslySetInnerHTML={{ __html: body }} />
+            {post.link && <div className="actions"><Btn href={post.link}>관련 진료 페이지 보기</Btn><Btn href="/visit/" kind="s">진료 예약·문의</Btn></div>}
+          </div>
+        </div>
       </Section>
       <Section alt><H2>관련 진료로 이동</H2><TrackCards /></Section>
     </>
