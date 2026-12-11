@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CLINIC, DOCS, MAPS } from "@/lib/content";
 import { HealthBoard } from "./health-board";
-import { getNotices, getPosts, getPress, HEALTH_ORDER, TRACK_LABEL } from "@/lib/cms";
+import { colThumb, getNotices, getPosts, getPress, HEALTH_ORDER, TRACK_LABEL } from "@/lib/cms";
 import { Btn, Card, Eyebrow, Faq, Grid, H2, Section, Table, TrackCards, Visit } from "./ui";
 
 const SCHED: Record<string, string[][]> = {
@@ -210,7 +210,7 @@ export async function Column() {
         <div className="pic"><img src="/img/hero_health.webp" alt="의료진이 건강 칼럼을 검토하는 장면" width={1536} height={1024} fetchPriority="high" /></div>
       </div></section>
       <Section>{cols.length
-        ? <Grid cols={3}>{cols.map((p) => <Link className="q" key={p.slug} href={`/health/${p.slug}/`}><span className="tag">칼럼</span><h3>{p.title}</h3></Link>)}</Grid>
+        ? <Grid cols={3}>{cols.map((p) => { const th = colThumb(p.slug); return <Link className="q" key={p.slug} href={`/health/${p.slug}/`}>{th && <img className="q-th" src={th.src} alt={p.title} width={1200} height={675} loading="lazy" />}<span className="tag">칼럼</span><h3>{p.title}</h3></Link>; })}</Grid>
         : <p className="lead">칼럼을 준비 중입니다. 곧 의료진이 작성한 건강 칼럼을 만나보실 수 있습니다.</p>}
       </Section>
       <Section alt><H2>관련 진료로 이동</H2><TrackCards /></Section>
@@ -246,6 +246,7 @@ export async function Health() {
 }
 
 export function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[number] }) {
+  const th = post.track === "column" ? colThumb(post.slug) : null;
   return (
     <>
       <section className="hero sub"><div className="wrap" style={{ flexDirection: "column", alignItems: "flex-start", gap: 16 }}>
@@ -254,7 +255,7 @@ export function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[
         <h1 className="h1 sm">{post.track === "column" ? post.title : `Q. ${post.title}`}</h1>
         <div className="answer" style={{ maxWidth: 820 }}>{post.summary}</div>
       </div></section>
-      <Section><div className="prose" dangerouslySetInnerHTML={{ __html: post.body }} />
+      <Section>{th && <img className="col-hero" src={th.src} alt={post.title} width={1200} height={675} fetchPriority="high" />}<div className="prose" dangerouslySetInnerHTML={{ __html: post.body }} />
         {post.link && <div className="actions"><Btn href={post.link}>관련 진료 페이지 보기</Btn><Btn href="/visit/" kind="s">진료 예약·문의</Btn></div>}
       </Section>
       <Section alt><H2>관련 진료로 이동</H2><TrackCards /></Section>

@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import seed from "@/data/seed.json";
 
 export interface Post { slug: string; track: string; title: string; summary: string; body: string; reviewer: string; published_at: string; link?: string | null }
@@ -23,3 +25,9 @@ export const TRACK_LABEL: Record<string, string> = { sleep: "수면", dizziness:
 export const HEALTH_ORDER = ["sleep", "dizziness", "growth", "nose", "ear", "throat"] as const;
 // 건강정보 분류 → 관련 진료 메인 링크
 export const HEALTH_LINK: Record<string, string> = { sleep: "/sleep/", dizziness: "/dizziness/", growth: "/growth/", nose: "/ent/", ear: "/ent/", throat: "/ent/" };
+// 칼럼 썸네일: public/img/col/<slug>.webp(1200×675)가 있으면 사용(빌드 시점 확인). og/JSON-LD용은 같은 이름의 .jpg가 있으면 jpg
+export function colThumb(slug: string): { src: string; og: string } | null {
+  const dir = join(process.cwd(), "public", "img", "col");
+  if (!existsSync(join(dir, `${slug}.webp`))) return null;
+  return { src: `/img/col/${slug}.webp`, og: existsSync(join(dir, `${slug}.jpg`)) ? `/img/col/${slug}.jpg` : `/img/col/${slug}.webp` };
+}
