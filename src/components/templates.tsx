@@ -46,6 +46,7 @@ export function TrackMain({ k }: { k: TrackKey }) {
           <PressRail items={PRESS} />
         </Section>
       )}
+      {k === "sleep" && <section className="section" style={{ paddingTop: 0, paddingBottom: 56 }}><div className="wrap"><SelfcheckBanner /></div></section>}
       <Section alt={!(k === "sleep" && PRESS_READY)}><H2>{t.short} 진료 전 자주 묻는 질문</H2><Faq items={m.faq} reviewer={REVIEWER[k]} /></Section>
       <Section alt={k === "sleep" && PRESS_READY}><H2>진료시간과 방문 안내</H2><Visit /></Section>
     </>
@@ -95,6 +96,7 @@ export function SubTemplate({ track, page, url, parent }: { track: TrackKey; pag
       {kind === "C" && <><Section alt={alt()}><H2>{compareTitle(d.compare_h)}</H2><Table head={d.compare_h} rows={d.compare} /></Section><Section alt={alt()}><H2>치료 후 관리</H2><Check items={d.after} /></Section></>}
 
       <Section alt={alt()}><H2>진료하는 의료진</H2><Doctors track={track} slug={slug} /></Section>
+      {(url === "/sleep/snoring/" || url === "/sleep/psg/") && <section className="section" style={{ paddingTop: 0, paddingBottom: 56 }}><div className="wrap"><SelfcheckBanner /></div></section>}
       <Section alt={alt()}><H2>자주 묻는 질문</H2><Faq items={d.faq} reviewer={REVIEWER[track]} /></Section>
       {d.notice && <div className="wrap" style={{ paddingBottom: 24 }}><div className="notice">{d.notice}</div></div>}
       <Section alt={alt()}><H2>관련 진료</H2><Chips items={(d.rel as [string, string][]).map(([a, h]) => [a, href(h)])} /><Visit /></Section>
@@ -150,6 +152,14 @@ export function Intro() {
       </div>
     </section>
     </>
+  );
+}
+export function SelfcheckBanner() {
+  return (
+    <div className="sc-banner">
+      <div><b>수면무호흡증 자가진단</b><span>코골이·낮 졸림 등 10문항으로 1분 만에 가능성을 확인해 보세요.</span></div>
+      <Btn href="/sleep/selfcheck/">자가 체크 하러 가기</Btn>
+    </div>
   );
 }
 export { Icon };

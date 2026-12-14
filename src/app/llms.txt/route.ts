@@ -9,7 +9,7 @@ export async function GET() {
   L.push("## 기본 정보", `- 주소: ${CLINIC.address}`, `- 대표번호: ${CLINIC.tel}`, `- 진료시간: ${CLINIC.hours.join(" / ")}`, `- 홈페이지: ${CLINIC.site}/`, `- 카카오맵: ${MAPS.kakao}`, "");
   L.push("## 의료진", ...Object.values(DOCS).map((d) => `- ${d.name}: ${d.spec}. ${d.lines.join(" / ")}. 담당: ${d.tracks}`), "");
   L.push("## 클리닉", ...ORDER.map((k) => `- [${TRACKS[k].name}](${CLINIC.site}${TRACKS[k].url}): ${MAIN[k].sub}`), "");
-  for (const k of ORDER) L.push(`## ${TRACKS[k].name} 진료 안내`, ...PAGES.filter((p) => p.type === "sub" && p.track === k).map((p) => `- [${p.title}](${CLINIC.site}${p.url})`), "");
+  for (const k of ORDER) L.push(`## ${TRACKS[k].name} 진료 안내`, ...PAGES.filter((p) => p.type === "sub" && p.track === k).map((p) => `- [${p.title}](${CLINIC.site}${p.url})`), ...(k === "sleep" ? [`- [수면무호흡증 자가진단(10문항 체크)](${CLINIC.site}/sleep/selfcheck/): 코골이·숨 멎음·낮 졸림 등 문항으로 가능성을 확인하는 병원 자체 체크리스트. 진단이 아니며 확진은 수면다원검사로 함`] : []), "");
   L.push("## 병원 안내", ...PAGES.filter((p) => p.type !== "sub" && p.type !== "main" && p.type !== "intro").map((p) => `- [${p.title}](${CLINIC.site}${p.url})`), `- [비급여 진료비용 안내](${CLINIC.site}/fees/)`, "");
   L.push("## 의료진 칼럼", ...cols.map((p) => `- [${p.title}](${CLINIC.site}/health/${p.slug}/): ${p.summary} (검토 ${p.reviewer}, ${p.published_at})`), "");
   L.push("## 건강 Q&A", `- 질문형 건강정보 ${posts.length - cols.length}건: ${CLINIC.site}/health/`, `- 전체 주소 목록: ${CLINIC.site}/sitemap.xml`, `- 최신 글 피드: ${CLINIC.site}/feed.xml`, "");
