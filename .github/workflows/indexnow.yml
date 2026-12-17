@@ -1,9 +1,11 @@
 name: IndexNow
 
-# 운영 배포가 끝나면(그리고 Supabase 글 게시 후 재빌드를 놓치지 않도록 3시간마다)
-# 새로 생기거나 바뀐 페이지만 Bing·Naver 등 IndexNow 참여 검색엔진에 알린다.
+# main에 올라오면 Vercel 운영 배포가 끝날 때까지 기다렸다가(그리고 Supabase 글 게시 후
+# 재빌드를 놓치지 않도록 3시간마다) 새로 생기거나 바뀐 페이지만 IndexNow 참여 검색엔진에 알린다.
+# (이 저장소는 Vercel이 GitHub deployment 이벤트를 만들지 않아 push 기준으로 동작)
 on:
-  deployment_status:
+  push:
+    branches: [main]
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
@@ -19,10 +21,6 @@ concurrency:
 
 jobs:
   notify:
-    if: >-
-      github.event_name != 'deployment_status' ||
-      (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,6 +28,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: 운영 배포 반영 기다리기
+        if: github.event_name == 'push'
+        run: sleep 240
       - name: 이전 상태 불러오기
         uses: actions/cache/restore@v4
         with:
