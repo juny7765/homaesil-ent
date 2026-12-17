@@ -124,7 +124,7 @@ export function Intro({ posts = [] }: { posts?: Post[] }) {
     <>
     <section className="intro2">
       <IntroSplash />
-      <h1 className="sr">안녕하세요 호매실연세이비인후과입니다.</h1>
+      <h1 className="intro-h1">수원 호매실 이비인후과 · 수면·어지럼증·성장 클리닉</h1>
       <div className="grid4">
         {ORDER.map((k, i) => (
           <Link className="tile2" key={k} href={TRACKS[k].url}>

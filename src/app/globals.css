@@ -445,3 +445,6 @@ a.press-card:hover .press-img img { transform: scale(1.04); }
 .sc-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 24px 28px; border-radius: 18px; background: var(--soft); border: 1px solid var(--line); }
 .sc-banner b { display: block; font-size: 19px; margin-bottom: 4px; }
 .sc-banner span { font-size: 15px; color: var(--ink2); }
+/* H1 시안(미리보기 전용): 타일 위에 한 줄 제목 */
+.intro-h1 { margin: 0; padding: 22px 32px 18px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; color: var(--brand, #1d2b4f); background: #fff; }
+@media (max-width: 760px) { .intro-h1 { font-size: 19px; padding: 16px 20px 12px; } }
