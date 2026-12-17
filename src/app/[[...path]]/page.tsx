@@ -14,7 +14,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ path?: string[] }> }): Promise<Metadata> {
   const { path = [] } = await params; const p = findPage(path); if (!p) return {};
   const m = pageMeta(p);
-  return { title: m.title, description: m.description, alternates: { canonical: m.url, types: FEED }, openGraph: { title: m.title, description: m.description, url: m.url, images: [{ url: ogImage(p), width: 1200, height: 675 }] } };
+  // 홈 제목은 사용자 지정 문구 그대로(병원명 접미사 없이), 나머지는 " | 병원명" 접미사 유지(og·twitter 제목은 기존처럼 접미사 없이)
+  const title = p.type === "intro" ? { absolute: m.title } : m.title;
+  const ogTitle = m.title;
+  return { title, description: m.description, twitter: { card: "summary_large_image", title: ogTitle, description: m.description }, alternates: { canonical: m.url, types: FEED }, openGraph: { title: ogTitle, description: m.description, url: m.url, images: [{ url: ogImage(p), width: 1200, height: 675 }] } };
 }
 function ogImage(p: ReturnType<typeof findPage>) {
   if (!p) return "/og/hero_about.jpg";

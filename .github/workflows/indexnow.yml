@@ -1,0 +1,47 @@
+name: IndexNow
+
+# 운영 배포가 끝나면(그리고 Supabase 글 게시 후 재빌드를 놓치지 않도록 3시간마다)
+# 새로 생기거나 바뀐 페이지만 Bing·Naver 등 IndexNow 참여 검색엔진에 알린다.
+on:
+  deployment_status:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      force_all:
+        description: "사이트맵 전체 주소를 다시 알림"
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 이전 상태 불러오기
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+      - name: 바뀐 페이지 알리기
+        run: node scripts/indexnow.mjs
+        env:
+          INDEXNOW_FORCE_ALL: ${{ inputs.force_all || 'false' }}
+      - name: 상태 저장
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}
