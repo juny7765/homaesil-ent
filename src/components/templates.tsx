@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { IntroSplash } from "./splash";
 import { MAIN, TRACKS, TrackKey, SubPage, href, hubHref, REVIEWER, CLINIC, ORDER, DOCS } from "@/lib/content";
-import { HOME_FAQ } from "@/lib/seo";
+import { HOME_FAQ, HOME_INTRO, HOME_FOR, HOME_DOCS, HOME_LOCATION, SLEEP_TEST_QA, SLEEP_INSURANCE_QA, SLEEP_INSURANCE_SRC } from "@/lib/seo";
+import { TRACK_LABEL, type Post } from "@/lib/cms";
 import { PressRail } from "./press-rail";
 import PRESS from "@/data/press.json";
 import fs from "node:fs";
@@ -118,7 +119,7 @@ function compareTitle(h: string[] = []) {
   return `${h[0]}별 비교`;
 }
 
-export function Intro() {
+export function Intro({ posts = [] }: { posts?: Post[] }) {
   return (
     <>
     <section className="intro2">
@@ -141,14 +142,30 @@ export function Intro() {
     </section>
     <section className="section homeinfo" id="about-clinic">
       <div className="wrap stack">
-        <div><h2 className="h2">{CLINIC.name}는 어떤 병원인가요?</h2>
-          <p className="h2sub">수원시 권선구 호매실에 있는 의원입니다. 이비인후과 전문의 2인과 소아청소년과 전문의 1인이 귀·코·목 진료와 수면·어지럼증·성장 클리닉을 한곳에서 진료하며, 검사로 원인을 먼저 확인한 뒤 치료 방향을 함께 정합니다.</p></div>
+        <div><h2 className="h2">{HOME_FAQ[0][0]}</h2>
+          <p className="h2sub">{HOME_INTRO}</p></div>
         <div className="homeqa">
-          {HOME_FAQ.slice(1).map(([q, a], i) => (
-            <div className="plain" key={q}><h3>{q}</h3><p>{a}</p>{i < ORDER.length && <Link className="more" href={TRACKS[ORDER[i]].url}>{TRACKS[ORDER[i]].name} 자세히 보기 →</Link>}{i === ORDER.length && <Link className="more" href="/visit/">진료·방문 안내 →</Link>}{i === ORDER.length + 1 && <Link className="more" href="/about/location/">오시는길 →</Link>}</div>
+          {ORDER.map((k) => (
+            <div className="plain" key={k}><h3>{TRACKS[k].name}에서는 무엇을 진료하나요?</h3><p>{MAIN[k].sub}</p>
+              <p className="homefor-t">이런 분께 권합니다</p>
+              <ul className="homefor">{HOME_FOR[k].map((x) => <li key={x}>{x}</li>)}</ul>
+              <Link className="more" href={TRACKS[k].url}>{TRACKS[k].name} 자세히 보기 →</Link></div>
           ))}
+          <div className="plain"><h3>{SLEEP_TEST_QA[0]}</h3><p>{SLEEP_TEST_QA[1]}</p><Link className="more" href={TRACKS.sleep.url}>수면클리닉 자세히 보기 →</Link></div>
+          <div className="plain"><h3>{SLEEP_INSURANCE_QA[0]}</h3><p>{SLEEP_INSURANCE_QA[1]}</p><p className="homesrc">근거: <a href={SLEEP_INSURANCE_SRC} target="_blank" rel="noopener noreferrer">건강보험심사평가원 수면다원검사 급여기준</a></p></div>
+          <div className="plain"><h3>진료시간은 어떻게 되나요?</h3><p>{CLINIC.hours.join(", ")}입니다. 휴진과 변경 사항은 공지사항에서 확인하실 수 있습니다.</p><Link className="more" href="/visit/">진료·방문 안내 →</Link></div>
+          <div className="plain"><h3>병원 위치와 주차는 어떻게 되나요?</h3><p>{HOME_LOCATION}</p><Link className="more" href="/about/location/">오시는길 →</Link></div>
         </div>
-        <p className="homedoc">의료진: {Object.values(DOCS).map((d) => `${d.name}(${d.spec.split(" · ")[0]})`).join(", ")}. <Link href="/about/">의료진 소개 보기 →</Link></p>
+        <div className="homedocs"><h3>의료진</h3>
+          <ul>{HOME_DOCS.map(([k, line]) => <li key={k}><b>{DOCS[k].name}</b> <span className="spec">{DOCS[k].spec.split(" · ")[0]}</span> · {line}</li>)}</ul>
+          <Link className="more" href="/about/">의료진 소개 보기 →</Link></div>
+        {posts.length > 0 && (
+          <div className="homeposts"><h3>최근 칼럼·건강정보</h3>
+            <div className="homeposts-grid">{posts.slice(0, 3).map((p) => (
+              <Link className="plain" key={p.slug} href={`/health/${p.slug}/`}><span className="tag">{TRACK_LABEL[p.track] ?? "건강정보"}</span><h4>{p.title}</h4>{p.summary && <p>{p.summary}</p>}<span className="date">{p.published_at}</span></Link>
+            ))}</div>
+            <Link className="more" href="/health/">건강정보 전체 보기 →</Link></div>
+        )}
       </div>
     </section>
     </>

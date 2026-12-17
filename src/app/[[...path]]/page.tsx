@@ -5,6 +5,7 @@ import { Intro, SubTemplate, TrackMain } from "@/components/templates";
 import { About, Column, Equipment, Health, Location, Tour, VisitPage } from "@/components/common-pages";
 import { JsonLd } from "@/components/jsonld";
 import { PAGES, findPage, MAIN, REVIEWER } from "@/lib/content";
+import { getPosts } from "@/lib/cms";
 import { clinicLd, faqLd, pageMeta, webPageLd, physiciansLd, HOME_FAQ, FEED } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -38,13 +39,14 @@ export default async function Page({ params }: { params: Promise<{ path?: string
   if (p.type === "main") ld.push(faqLd(MAIN[p.track].faq));
   if (p.type === "sub" && p.page.data.faq) ld.push(faqLd(p.page.data.faq));
 
+  const homePosts = p.type === "intro" ? (await getPosts()).slice(0, 3) : [];
   const current = p.type === "main" || p.type === "sub" ? p.track : p.url;
   return (
     <div className={p.type === "intro" ? "intro-page" : undefined}>
       <Header current={current} />
       <main>
         <JsonLd data={ld} />
-        {p.type === "intro" && <Intro />}
+        {p.type === "intro" && <Intro posts={homePosts} />}
         {p.type === "main" && <TrackMain k={p.track} />}
         {p.type === "sub" && <SubTemplate track={p.track} page={p.page} url={p.url} parent={p.parent} />}
         {p.type === "about" && <About />}

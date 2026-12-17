@@ -381,6 +381,21 @@ a.press-card:hover .press-img img { transform: scale(1.04); }
 .homeqa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .homeqa .plain h3 { font-size: 17px; }
 .homeqa .plain .more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent, #b47a45); }
+.homefor-t { margin-top: 12px !important; font-size: 13px !important; font-weight: 700; color: var(--ink, #1a2233) !important; }
+.homefor { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink2, #4a5568); line-height: 1.7; }
+.homesrc { font-size: 12.5px !important; }
+.homesrc a { text-decoration: underline; text-underline-offset: 3px; }
+.homedocs h3, .homeposts h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.homedocs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: var(--ink2, #4a5568); }
+.homedocs .spec { font-size: 13px; color: var(--ink2, #4a5568); }
+.homedocs .more, .homeposts > .more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent, #b47a45); }
+.homeposts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.homeposts-grid .plain { display: flex; flex-direction: column; gap: 6px; color: inherit; }
+.homeposts-grid h4 { font-size: 16px; font-weight: 700; line-height: 1.45; }
+.homeposts-grid p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0; }
+.homeposts-grid .tag { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--brand); background: var(--soft); padding: 4px 10px; border-radius: 999px; }
+.homeposts-grid .date { font-size: 12.5px; color: var(--ink2, #4a5568); margin-top: auto; }
+@media (max-width: 760px) { .homeposts-grid { grid-template-columns: 1fr; } }
 .homedoc { font-size: 15px; color: var(--ink2, #4a5568); }
 .homedoc a { font-weight: 600; color: var(--accent, #b47a45); white-space: nowrap; }
 .ftr .b .maps { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
