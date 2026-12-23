@@ -16,6 +16,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko">
       <head>
+        {/* 네이버 서치어드바이저 소유확인(2026-12-23 등록) — 지우면 소유확인이 풀린다 */}
+        <meta name="naver-site-verification" content="7ace3f583c35a30b36b4d672f0c6b94db104c15f" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         {/* 글꼴 CSS는 화면 표시를 막지 않도록 뒤늦게 적용(기본 글꼴로 먼저 그린 뒤 교체) */}
         <link id="pf" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
