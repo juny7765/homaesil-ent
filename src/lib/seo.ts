@@ -51,7 +51,7 @@ export function physiciansLd() {
 }
 
 /** 사용자 지정 홈 제목(병원명 자동 접미사 없이 그대로 쓴다) */
-export const HOME_TITLE = `${CLINIC.name} | 수원 호매실 수면·어지럼증·귀코목 클리닉`;
+export const HOME_TITLE = `수원수면다원검사 | ${CLINIC.name} 수면, 어지럼증, 성장, 귀코목 클리닉`;
 
 /** 클리닉 메인 제목·설명 — 제목 뒤에는 " | 병원명"이 자동으로 붙는다. 수면·어지럼증·귀코목은 lib/local.ts에서 정한다 */
 const MAIN_META: Partial<Record<TrackKey, { title: string; description: string }>> = {
