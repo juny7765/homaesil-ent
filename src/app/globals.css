@@ -54,6 +54,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--accent); }
 .h1 { font-size: 44px; font-weight: 700; letter-spacing: -.035em; line-height: 1.22; }
 .h1.sm { font-size: 40px; }
+.h1wrap { display: flex; flex-direction: column; gap: 18px; font-size: inherit; font-weight: inherit; }
 .lead { font-size: 17px; line-height: 1.7; color: var(--ink2); }
 .h2 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
 .h2::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--accent); margin-bottom: 14px; }

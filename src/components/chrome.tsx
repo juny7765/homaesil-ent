@@ -44,7 +44,7 @@ export function Footer({ review }: { review?: string }) {
           <b>{CLINIC.name}</b>
           {CLINIC.address}<br />대표번호 {CLINIC.tel} · {CLINIC.email}<br />
           대표원장 이유재
-          <span className="maps"><a href={MAPS.naver} target="_blank" rel="noopener">네이버지도</a><a href={MAPS.kakao} target="_blank" rel="noopener">카카오맵</a><Link href="/about/location/">오시는길</Link></span>
+          <span className="maps"><a href={MAPS.naver} target="_blank" rel="noopener">네이버지도</a><a href={MAPS.kakao} target="_blank" rel="noopener">카카오맵</a><a href={CLINIC.blog} target="_blank" rel="noopener">네이버 블로그</a><Link href="/about/location/">오시는길</Link></span>
         </div>
         <div className="l">{ORDER.map((k) => <Link key={k} href={TRACKS[k].url}>{TRACKS[k].name}</Link>)}</div>
         <div className="l">{[...ABOUT_SUB, ...COMMON].map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}<Link href="/fees/">비급여 진료비용 안내</Link><Link href="/privacy/">개인정보처리방침</Link></div>

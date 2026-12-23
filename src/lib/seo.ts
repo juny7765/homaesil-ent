@@ -1,7 +1,8 @@
 import { CLINIC, DOCS, MAIN, MAPS, ORDER, TRACKS, REVIEWER, type PageEntry, type TrackKey } from "@/lib/content";
+import { LOCAL } from "@/lib/local";
 
 /** 홈 첫 소개 문단 — 화면 표시와 FAQPage 첫 답에 같이 쓴다 */
-export const HOME_INTRO = `${CLINIC.name}는 수원시 권선구 호매실에 있는 이비인후과 의원으로, 호매실동·금곡동·당수동 등 가까운 동네에서 편하게 다니실 수 있습니다. 이비인후과 전문의 2인과 소아청소년과 전문의 1인이 귀·코·목 진료와 수면·어지럼증·성장 클리닉을 한곳에서 진료합니다. 원내에 1인 수면검사실과 평형·청력 검사 장비를 갖추고 있어, 검사로 원인을 먼저 확인한 뒤 치료 방향을 함께 정합니다. 아이 진료는 소아청소년과 전문의가 맡아 아이부터 어른까지 가족이 함께 다니실 수 있습니다.`;
+export const HOME_INTRO = `${CLINIC.name}는 수원시 권선구 호매실에 있는 이비인후과 의원으로, 호매실동·금곡동·당수동 등 서수원 지역에서 편하게 다니실 수 있습니다. 이비인후과 전문의 2인과 소아청소년과 전문의 1인이 귀·코·목 진료와 수면·어지럼증·성장 클리닉을 한곳에서 진료합니다. 원내에 1인 수면검사실과 평형·청력 검사 장비를 갖추고 있어, 검사로 원인을 먼저 확인한 뒤 치료 방향을 함께 정합니다. 아이 진료는 소아청소년과 전문의가 맡아 아이부터 어른까지 가족이 함께 다니실 수 있습니다.`;
 
 /** 클리닉별 "이런 분께 권합니다" — 홈 화면과 FAQPage 답에 같이 쓴다 */
 export const HOME_FOR: Record<TrackKey, string[]> = {
@@ -52,12 +53,9 @@ export function physiciansLd() {
 /** 사용자 지정 홈 제목(병원명 자동 접미사 없이 그대로 쓴다) */
 export const HOME_TITLE = `${CLINIC.name} | 수원 호매실 수면·어지럼증·귀코목 클리닉`;
 
-/** 클리닉 메인 제목·설명 — 제목 뒤에는 " | 병원명"이 자동으로 붙는다 */
-const MAIN_META: Record<TrackKey, { title: string; description: string }> = {
-  sleep: { title: "수원 수면클리닉 | 코골이·수면무호흡·수면다원검사", description: `수원 호매실 수면클리닉. ${MAIN.sleep.sub} 이비인후과 전문의 진료와 수면다원검사를 한곳에서 받으실 수 있습니다.` },
-  dizziness: { title: "수원 어지럼증클리닉 | 이석증·메니에르병·전정신경염 검사와 치료", description: "수원 호매실 어지럼증클리닉. 비디오안진검사(VNG)·자동평형검사 등 평형·안진·청력 검사로 이석증, 메니에르병, 전정신경염 등 어지럼의 원인을 구분하고 이석치환술·전정재활 등 원인에 맞는 치료와 재발 관리를 안내합니다." },
+/** 클리닉 메인 제목·설명 — 제목 뒤에는 " | 병원명"이 자동으로 붙는다. 수면·어지럼증·귀코목은 lib/local.ts에서 정한다 */
+const MAIN_META: Partial<Record<TrackKey, { title: string; description: string }>> = {
   growth: { title: "수원 성장클리닉 | 키 성장 평가·성조숙증·성장판 검사", description: `수원 호매실 성장클리닉. ${MAIN.growth.sub}` },
-  ent: { title: "귀·코·목 클리닉 | 수원 호매실 중이염·비염·축농증·편도 진료", description: "수원 호매실 귀·코·목 클리닉. 중이염·비염·편도부터 난청·갑상선·삼킴 문제까지, 이비인후과 전문의가 증상에 맞는 검사와 치료 과정을 안내합니다. 소아 귀·코·목 진료와 코 수술 상담도 함께 합니다." },
 };
 
 /** 기타 페이지 제목·설명 */
@@ -86,7 +84,10 @@ function clip(text: string, max = 160): string {
 export function pageMeta(p: PageEntry) {
   const url = CLINIC.site + p.url;
   if (p.type === "intro") return { title: HOME_TITLE, description: `수원 권선구 호매실 ${CLINIC.name}. 이비인후과 전문의 2인과 소아청소년과 전문의 1인이 코골이·수면무호흡(수면다원검사), 어지럼증, 소아 성장, 귀·코·목 질환을 한곳에서 진료합니다. 대표번호 ${CLINIC.tel}.`, url };
-  if (p.type === "main") { const m = MAIN_META[p.track]; return { title: m.title, description: clip(m.description), url }; }
+  // 수원 지역 검색어 대표 페이지는 따로 정한 제목·설명을 쓴다
+  const local = LOCAL[p.url];
+  if (local) return { title: local.title, description: clip(local.description), url };
+  if (p.type === "main") { const m = MAIN_META[p.track] ?? { title: TRACKS[p.track].name, description: MAIN[p.track].sub }; return { title: m.title, description: clip(m.description), url }; }
   if (p.type === "sub") {
     const track = TRACKS[p.track].name;
     const base = clip(String(p.page.data.answer ?? ""));
@@ -100,7 +101,7 @@ export function pageMeta(p: PageEntry) {
 export function clinicLd() {
   return {
     "@context": "https://schema.org", "@type": "MedicalClinic", "@id": `${CLINIC.site}/#clinic`, name: CLINIC.name, url: CLINIC.site, telephone: CLINIC.tel, email: CLINIC.email,
-    image: `${CLINIC.site}/og/hero_about.jpg`, logo: `${CLINIC.site}/img/logo.png`, hasMap: MAPS.kakao, sameAs: [MAPS.kakao, MAPS.naver],
+    image: `${CLINIC.site}/og/hero_about.jpg`, logo: `${CLINIC.site}/img/logo.png`, hasMap: MAPS.kakao, sameAs: [MAPS.kakao, MAPS.naver, CLINIC.blog],
     address: { "@type": "PostalAddress", streetAddress: "호매실로 104번길 24-43 중앙 파크뷰 A동 4층", addressLocality: "수원시 권선구", addressRegion: "경기도", addressCountry: "KR" },
     medicalSpecialty: ["Otolaryngologic", "Pediatric"],
     openingHoursSpecification: [

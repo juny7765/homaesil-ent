@@ -2,6 +2,7 @@ import Link from "next/link";
 import { IntroSplash } from "./splash";
 import { MAIN, TRACKS, TrackKey, SubPage, href, hubHref, REVIEWER, CLINIC, ORDER, DOCS } from "@/lib/content";
 import { HOME_FAQ, HOME_INTRO, HOME_FOR, HOME_DOCS, HOME_LOCATION, SLEEP_TEST_QA, SLEEP_INSURANCE_QA, SLEEP_INSURANCE_SRC } from "@/lib/seo";
+import { LOCAL } from "@/lib/local";
 import { TRACK_LABEL, type Post } from "@/lib/cms";
 import { PressRail } from "./press-rail";
 import PRESS from "@/data/press.json";
@@ -11,15 +12,23 @@ import path from "node:path";
 const PRESS_READY = PRESS.every((p) => fs.existsSync(path.join(process.cwd(), "public", p.img)));
 import { Btn, BookBtn, Card, Check, Chips, Crumb, Doctors, Eyebrow, Faq, Grid, H2, Section, Steps, Table, Visit, Icon } from "./ui";
 
+/** 지역 안내 카드 — 수원 지역 검색어 대표 페이지에만 나온다(lib/local.ts) */
+function LocalGuide({ url, alt }: { url: string; alt?: boolean }) {
+  const g = LOCAL[url]?.guide; if (!g) return null;
+  return <Section alt={alt} id="guide"><H2>{g.title}</H2><Grid cols={4}>{g.cards.map(([a, b, h]) => <Card key={a} title={a} body={b} href={h} />)}</Grid></Section>;
+}
+
 /* ---------- 전용 메인 ---------- */
 export function TrackMain({ k }: { k: TrackKey }) {
-  const m = MAIN[k]; const t = TRACKS[k];
+  const m = MAIN[k]; const t = TRACKS[k]; const local = LOCAL[t.url];
+  const lastAlt = k === "sleep" && PRESS_READY; // 마지막 두 구역의 바탕색 순서
   return (
     <>
       <section className="hero"><div className="wrap">
         <div className="txt">
-          <Eyebrow>{t.name}</Eyebrow>
-          <h1 className="h1">{m.h1}</h1>
+          {local?.label
+            ? <h1 className="h1wrap"><Eyebrow>{local.label}</Eyebrow>{" "}<span className="h1">{m.h1}</span></h1>
+            : <><Eyebrow>{t.name}</Eyebrow><h1 className="h1">{m.h1}</h1></>}
           <p className="lead">{m.sub}</p>
           <div className="actions"><BookBtn /></div>
         </div>
@@ -48,8 +57,9 @@ export function TrackMain({ k }: { k: TrackKey }) {
         </Section>
       )}
       {k === "sleep" && <section className="section" style={{ paddingTop: 0, paddingBottom: 56 }}><div className="wrap"><SelfcheckBanner /></div></section>}
-      <Section alt={!(k === "sleep" && PRESS_READY)}><H2>{t.short} 진료 전 자주 묻는 질문</H2><Faq items={m.faq} reviewer={REVIEWER[k]} /></Section>
-      <Section alt={k === "sleep" && PRESS_READY}><H2>진료시간과 방문 안내</H2><Visit /></Section>
+      <LocalGuide url={t.url} alt />
+      <Section alt={!local && !lastAlt}><H2>{t.short} 진료 전 자주 묻는 질문</H2><Faq items={m.faq} reviewer={REVIEWER[k]} /></Section>
+      <Section alt={!!local || lastAlt}><H2>진료시간과 방문 안내</H2><Visit /></Section>
     </>
   );
 }
@@ -73,7 +83,7 @@ export function SubTemplate({ track, page, url, parent }: { track: TrackKey; pag
         <div className="txt">
           <Crumb track={track} title={title} parent={parent} />
           <Eyebrow>{t.name}</Eyebrow>
-          <h1 className="h1 sm">{title}</h1>
+          <h1 className="h1 sm">{LOCAL[url]?.h1 ?? title}</h1>
           <div className="answer">{d.answer}</div>
           <div className="actions"><BookBtn /></div>
         </div>
@@ -96,6 +106,7 @@ export function SubTemplate({ track, page, url, parent }: { track: TrackKey; pag
         <Grid cols={3}>{(d.treat as (string | undefined)[][]).map((x) => <Card key={x[0]} title={x[0]!} body={x[1]!} href={x[2] ? href(x[2]) : undefined} img={x[3]} />)}</Grid></Section>}
       {kind === "C" && <><Section alt={alt()}><H2>{compareTitle(d.compare_h)}</H2><Table head={d.compare_h} rows={d.compare} /></Section><Section alt={alt()}><H2>치료 후 관리</H2><Check items={d.after} /></Section></>}
 
+      {LOCAL[url] && <LocalGuide url={url} alt={alt()} />}
       <Section alt={alt()}><H2>진료하는 의료진</H2><Doctors track={track} slug={slug} /></Section>
       {(url === "/sleep/snoring/" || url === "/sleep/psg/") && <section className="section" style={{ paddingTop: 0, paddingBottom: 56 }}><div className="wrap"><SelfcheckBanner /></div></section>}
       <Section alt={alt()}><H2>자주 묻는 질문</H2><Faq items={d.faq} reviewer={REVIEWER[track]} /></Section>
@@ -151,7 +162,7 @@ export function Intro({ posts = [] }: { posts?: Post[] }) {
               <ul className="homefor">{HOME_FOR[k].map((x) => <li key={x}>{x}</li>)}</ul>
               <Link className="more" href={TRACKS[k].url}>{TRACKS[k].name} 자세히 보기 →</Link></div>
           ))}
-          <div className="plain"><h3>{SLEEP_TEST_QA[0]}</h3><p>{SLEEP_TEST_QA[1]}</p><Link className="more" href={TRACKS.sleep.url}>수면클리닉 자세히 보기 →</Link></div>
+          <div className="plain"><h3>{SLEEP_TEST_QA[0]}</h3><p>{SLEEP_TEST_QA[1]}</p><Link className="more" href="/sleep/psg/">수원 수면다원검사 안내 보기 →</Link></div>
           <div className="plain"><h3>{SLEEP_INSURANCE_QA[0]}</h3><p>{SLEEP_INSURANCE_QA[1]}</p><p className="homesrc">근거: <a href={SLEEP_INSURANCE_SRC} target="_blank" rel="noopener noreferrer">건강보험심사평가원 수면다원검사 급여기준</a></p></div>
           <div className="plain"><h3>진료시간은 어떻게 되나요?</h3><p>{CLINIC.hours.join(", ")}입니다. 휴진과 변경 사항은 공지사항에서 확인하실 수 있습니다.</p><Link className="more" href="/visit/">진료·방문 안내 →</Link></div>
           <div className="plain"><h3>병원 위치와 주차는 어떻게 되나요?</h3><p>{HOME_LOCATION}</p><Link className="more" href="/about/location/">오시는길 →</Link></div>
