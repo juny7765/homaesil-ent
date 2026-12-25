@@ -83,7 +83,7 @@ function clip(text: string, max = 160): string {
 
 export function pageMeta(p: PageEntry) {
   const url = CLINIC.site + p.url;
-  if (p.type === "intro") return { title: HOME_TITLE, description: `수원 권선구 호매실 ${CLINIC.name}. 이비인후과 전문의 2인과 소아청소년과 전문의 1인이 코골이·수면무호흡(수면다원검사), 어지럼증, 소아 성장, 귀·코·목 질환을 한곳에서 진료합니다. 대표번호 ${CLINIC.tel}.`, url };
+  if (p.type === "intro") return { title: HOME_TITLE, description: `수원 호매실 이비인후과. 1인 검사실 수면다원검사와 코골이, 어지럼증, 소아 성장, 귀·코·목 질환을 전문의 3인이 진료합니다. 평일 저녁 7시 30분까지, 2·4주 일요일과 공휴일은 오후 1시까지 문을 엽니다.`, url };
   // 수원 지역 검색어 대표 페이지는 따로 정한 제목·설명을 쓴다
   const local = LOCAL[p.url];
   if (local) return { title: local.title, description: clip(local.description), url };
