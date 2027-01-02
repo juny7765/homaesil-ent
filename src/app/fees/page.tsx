@@ -2,12 +2,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/chrome";
 import { Section, H2, Table, Eyebrow, Btn } from "@/components/ui";
+import { JsonLd } from "@/components/jsonld";
 import { CLINIC } from "@/lib/content";
+import { FEED, breadcrumbLd } from "@/lib/seo";
 
+const TITLE = "비급여 진료비용 안내";
+const DESC = `${CLINIC.name} 비급여 진료비용과 제증명 수수료 안내. 상급 병실료, 검사 및 진단, 약제 및 치료재료, 백신, 진단서 등 문서 발급 수수료.`;
 export const metadata: Metadata = {
-  title: "비급여 진료비용 안내",
-  description: `${CLINIC.name} 비급여 진료비용과 제증명 수수료 안내. 상급 병실료, 검사 및 진단, 약제 및 치료재료, 백신, 진단서 등 문서 발급 수수료.`,
-  alternates: { canonical: "/fees/" },
+  title: TITLE, description: DESC,
+  alternates: { canonical: "/fees/", types: FEED },
+  openGraph: { type: "website", locale: "ko_KR", siteName: CLINIC.name, title: TITLE, description: DESC, url: "/fees/", images: [{ url: "/og/hero_visit.jpg", width: 1200, height: 675 }] },
 };
 
 /* 2026.06 고시 기준. 금액을 고칠 때는 이 표만 수정 */
@@ -69,6 +73,7 @@ const FEES: { title: string; rows: [string, string][] }[] = [
 export default function Fees() {
   return (
     <><Header /><main>
+      <JsonLd data={breadcrumbLd([["공지사항", "/health/#notice"], [TITLE, "/fees/"]])} />
       <section className="hero sub"><div className="wrap" style={{ flexDirection: "column", alignItems: "flex-start", gap: 16 }}>
         <nav className="crumb" aria-label="현재 위치"><Link href="/">홈</Link><span>›</span><Link href="/health/#notice">공지사항</Link><span>›</span><b>비급여 진료비용 안내</b></nav>
         <Eyebrow>공지사항</Eyebrow><h1 className="h1 sm">비급여 진료비용 안내</h1>

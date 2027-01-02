@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/jsonld";
 import { SelfCheck } from "@/components/selfcheck";
 import { SELFCHECK } from "@/lib/selfcheck-data";
 import { CLINIC, REVIEWER } from "@/lib/content";
-import { FEED, faqLd } from "@/lib/seo";
+import { FEED, breadcrumbLd, clinicRef, doctorRef, faqLd } from "@/lib/seo";
 
 const URL = `${CLINIC.site}/sleep/selfcheck/`;
 const TITLE = "수면무호흡증 자가진단 — 10문항으로 확인하는 1분 체크";
@@ -22,16 +22,15 @@ const FAQ: [string, string][] = [
 
 export const metadata: Metadata = {
   title: TITLE, description: DESC, alternates: { canonical: URL, types: FEED },
-  openGraph: { title: TITLE, description: DESC, url: URL, images: [{ url: "/og/hero_sleep.jpg", width: 1200, height: 675 }] },
+  openGraph: { type: "website", locale: "ko_KR", siteName: CLINIC.name, title: TITLE, description: DESC, url: URL, images: [{ url: "/og/hero_sleep.jpg", width: 1200, height: 675 }] },
 };
 
 export default function Page() {
   const reviewer = REVIEWER.sleep;
   const ld = [
     { "@type": "MedicalWebPage", name: TITLE, description: DESC, url: URL, inLanguage: "ko", about: { "@type": "MedicalCondition", name: "수면무호흡증" },
-      reviewedBy: { "@type": ["Person", "Physician"], name: reviewer.split(" ")[0], jobTitle: reviewer.split(" ").slice(1).join(" ") || "원장", worksFor: { "@type": "MedicalClinic", name: CLINIC.name, url: CLINIC.site } },
-      publisher: { "@type": "MedicalClinic", name: CLINIC.name, url: CLINIC.site } },
-    { "@type": "BreadcrumbList", itemListElement: [["홈", `${CLINIC.site}/`], ["수면클리닉", `${CLINIC.site}/sleep/`], ["수면무호흡증 자가진단", URL]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
+      reviewedBy: doctorRef(reviewer), publisher: clinicRef() },
+    breadcrumbLd([["수면클리닉", "/sleep/"], ["수면무호흡증 자가진단", "/sleep/selfcheck/"]]),
     faqLd(FAQ),
   ];
   return (

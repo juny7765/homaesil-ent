@@ -1,5 +1,6 @@
 import { CLINIC, DOCS, MAIN, MAPS, ORDER, TRACKS, REVIEWER, type PageEntry, type TrackKey } from "@/lib/content";
 import { LOCAL } from "@/lib/local";
+import { SUB_DESCRIPTION } from "@/lib/descriptions";
 
 /** 홈 첫 소개 문단 — 화면 표시와 FAQPage 첫 답에 같이 쓴다 */
 export const HOME_INTRO = `${CLINIC.name}는 수원시 권선구 호매실에 있는 이비인후과 의원으로, 호매실동·금곡동·당수동 등 서수원 지역에서 편하게 다니실 수 있습니다. 이비인후과 전문의 2인과 소아청소년과 전문의 1인이 귀·코·목 진료와 수면·어지럼증·성장 클리닉을 한곳에서 진료합니다. 원내에 1인 수면검사실과 평형·청력 검사 장비를 갖추고 있어, 검사로 원인을 먼저 확인한 뒤 치료 방향을 함께 정합니다. 아이 진료는 소아청소년과 전문의가 맡아 아이부터 어른까지 가족이 함께 다니실 수 있습니다.`;
@@ -41,12 +42,32 @@ export const HOME_FAQ: [string, string][] = [
   ["병원 위치와 주차는 어떻게 되나요?", HOME_LOCATION],
   ["의료진은 어떻게 되나요?", HOME_DOCS.map(([k, line]) => `${DOCS[k].name}(${DOCS[k].spec.split(" · ")[0]}): ${line}`).join(" ")],
 ];
+/* ---------- 구조화 데이터 공통 조각: 같은 병원·의료진은 어느 페이지에서나 같은 @id로 가리킨다 ---------- */
+const TEL_INTL = `+82-${CLINIC.tel.replace(/^0/, "")}`;
+export const clinicRef = () => ({ "@type": "MedicalClinic", "@id": `${CLINIC.site}/#clinic`, name: CLINIC.name, url: CLINIC.site });
+/** "이유재 대표원장"·"박중수 원장(이비인후과 전문의)" → 의료진 소개(/about/)의 그 의료진. name에는 이름만 넣는다 */
+export function doctorRef(who: string) {
+  const k = (Object.keys(DOCS) as (keyof typeof DOCS)[]).find((x) => DOCS[x].name.split(" ")[0] === who.split(" ")[0]);
+  if (!k) return undefined;
+  const [name, ...rest] = DOCS[k].name.split(" ");
+  return { "@type": ["Person", "Physician"], "@id": `${CLINIC.site}/about/#${k}`, name, jobTitle: rest.join(" ") || "원장", url: `${CLINIC.site}/about/`, worksFor: clinicRef() };
+}
+/** 이동 경로 — 화면 위쪽 경로(.crumb)와 같은 순서로 적는다 */
+export function breadcrumbLd(items: [name: string, path: string][]) {
+  return { "@type": "BreadcrumbList", itemListElement: [["홈", "/"], ...items].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: CLINIC.site + path })) };
+}
+export function crumbsOf(p: PageEntry): [string, string][] | undefined {
+  if (p.type === "sub") return [[TRACKS[p.track].name, TRACKS[p.track].url], ...(p.parent ? [[p.parent.name, p.parent.href] as [string, string]] : []), [p.title, p.url]];
+  if (p.type === "tour" || p.type === "equipment" || p.type === "location") return [["병원소개", "/about/"], [p.title, p.url]];
+  return undefined;
+}
+
 export function physiciansLd() {
   return (Object.keys(DOCS) as (keyof typeof DOCS)[]).map((k) => {
     const d = DOCS[k]; const [name, ...rest] = d.name.split(" ");
     return { "@type": ["Person", "Physician"], "@id": `${CLINIC.site}/about/#${k}`, name, jobTitle: rest.join(" ") || "원장", description: `${d.spec}. ${d.lines.join(" / ")}`,
       medicalSpecialty: k === "kim" ? "Pediatric" : "Otolaryngologic", image: `${CLINIC.site}/img/doc_${k}.jpg`, url: `${CLINIC.site}/about/`,
-      worksFor: { "@type": "MedicalClinic", name: CLINIC.name, url: CLINIC.site } };
+      worksFor: clinicRef() };
   });
 }
 
@@ -63,8 +84,8 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   about: { title: "병원소개 | 수원 호매실 이비인후과 의료진·진료 방향·언론보도", description: `수원 권선구 호매실 ${CLINIC.name} 병원소개. 이유재 대표원장과 박중수 원장(이비인후과 전문의), 김수현 원장(소아청소년과 전문의)의 의료진 소개와 진료 방향, 장비와 공간, 언론보도를 안내합니다.` },
   visit: { title: "진료 및 방문안내 | 진료시간·예약·오시는 길·주차", description: `${CLINIC.name} 진료시간과 휴진 안내, 예약 방법, 오시는 길과 주차 안내. 진료시간: ${CLINIC.hours.join(", ")}. 대표번호 ${CLINIC.tel}.` },
   health: { title: "건강정보 | 수면·어지럼증·성장·귀코목 질문과 답, 칼럼", description: `수원 호매실 ${CLINIC.name} 전문의가 검토한 건강정보. 코골이·수면무호흡, 어지럼증, 소아 성장, 귀·코·목 질환에 대한 질문과 답, 건강 칼럼과 병원 공지사항을 한곳에서 보실 수 있습니다. 진료 전 궁금한 점을 미리 확인해 보세요.` },
-  tour: { title: "병원 둘러보기 | 수면센터·검사실·수술실·진료실", description: `수원 호매실 ${CLINIC.name} 내부를 사진으로 둘러보세요. 수면다원검사를 하는 수면센터, 검사실, 수술실, 진료실과 내부 전경을 차례로 안내합니다. 실제 병원 사진으로 진료 동선과 공간을 미리 확인하실 수 있습니다.` },
-  equipment: { title: "장비소개 | 수면다원검사·내시경·초음파·AI 골연령 판독", description: `${CLINIC.name} 장비소개. 수면다원검사·내시경·초음파·AI 골연령 판독 등 정확한 진단과 치료를 위해 쓰는 검사·치료 장비와 시설을 수면·어지럼증·성장·귀코목 진료별로 소개합니다. 검사가 이뤄지는 공간은 병원 둘러보기에서 보실 수 있습니다.` },
+  tour: { title: "병원 둘러보기 | 수면센터·검사실·수술실·진료실", description: `${CLINIC.name}의 공간 안내입니다. 내부 전경, 진료실과 내시경, 청력 부스와 X-ray 검사실, 수술실, 수면센터의 1인 검사실·판독실까지 환자분이 이용하시는 공간을 구역별로 소개합니다.` },
+  equipment: { title: "장비소개 | 수면다원검사·내시경·초음파·AI 골연령 판독", description: `${CLINIC.name} 장비소개. 수면다원검사, 청력·평형 검사, 내시경과 초음파, AI 골연령 판독 등 검사와 치료에 쓰는 장비를 수면·어지럼증·성장·귀코목 진료별로 소개합니다. 검사가 이뤄지는 공간은 병원 둘러보기에서 보실 수 있습니다.` },
   location: { title: "오시는길 | 수원 권선구 호매실로 위치·주차·대중교통", description: `${CLINIC.name} 오시는 길. ${CLINIC.address.replace("경기도 ", "")}. 자가용·주차와 버스 등 대중교통 안내, 카카오맵·네이버 지도 길찾기를 확인하세요. 대표번호 ${CLINIC.tel}.` },
   column: { title: "건강 칼럼 | 수면·어지럼증·성장·귀코목 전문의 칼럼", description: `수원 호매실 ${CLINIC.name} 전문의가 검토한 건강 칼럼. 코골이·수면무호흡, 어지럼증, 소아 성장, 귀·코·목 질환을 진료실에서 자주 받는 질문 중심으로 풀어 설명합니다. 질환별 증상과 검사, 치료, 생활 관리 방법을 정리했습니다.` },
 };
@@ -90,8 +111,8 @@ export function pageMeta(p: PageEntry) {
   if (p.type === "main") { const m = MAIN_META[p.track] ?? { title: TRACKS[p.track].name, description: MAIN[p.track].sub }; return { title: m.title, description: clip(m.description), url }; }
   if (p.type === "sub") {
     const track = TRACKS[p.track].name;
-    const base = clip(String(p.page.data.answer ?? ""));
-    const description = base.length < 120 && !base.endsWith("…") ? `${base} 수원 호매실 ${CLINIC.name} ${track}에서 진료합니다.` : base;
+    // 설명문: 따로 적은 것이 있으면 그것을, 없으면 본문 첫 답변을 쓴다
+    const description = SUB_DESCRIPTION[p.url] ?? clip(String(p.page.data.answer ?? ""));
     return { title: `${p.title} | 수원 호매실 ${track}`, description, url };
   }
   const m = PAGE_META[p.type] ?? { title: p.title, description: "" };
@@ -100,7 +121,9 @@ export function pageMeta(p: PageEntry) {
 
 export function clinicLd() {
   return {
-    "@context": "https://schema.org", "@type": "MedicalClinic", "@id": `${CLINIC.site}/#clinic`, name: CLINIC.name, url: CLINIC.site, telephone: CLINIC.tel, email: CLINIC.email,
+    "@context": "https://schema.org", "@type": "MedicalClinic", "@id": `${CLINIC.site}/#clinic`, name: CLINIC.name, url: CLINIC.site, telephone: TEL_INTL, email: CLINIC.email,
+    // 격주 일요일·공휴일 시간은 요일 형식으로 적을 수 없어 화면 안내와 같은 문장으로 둔다
+    description: `진료시간: ${CLINIC.hours.join(", ")}. 1·3주 일요일은 휴진합니다.`,
     image: `${CLINIC.site}/og/hero_about.jpg`, logo: `${CLINIC.site}/img/logo.png`, hasMap: MAPS.kakao, sameAs: [MAPS.kakao, MAPS.naver, CLINIC.blog],
     address: { "@type": "PostalAddress", streetAddress: "호매실로 104번길 24-43 중앙 파크뷰 A동 4층", addressLocality: "수원시 권선구", addressRegion: "경기도", addressCountry: "KR" },
     medicalSpecialty: ["Otolaryngologic", "Pediatric"],
@@ -117,8 +140,8 @@ export function faqLd(items: [string, string][]) {
 export function webPageLd(p: PageEntry, title: string, description: string) {
   const reviewer = p.type === "main" || p.type === "sub" ? REVIEWER[p.track] : undefined;
   return { "@context": "https://schema.org", "@type": "MedicalWebPage", name: title, description, url: CLINIC.site + p.url, inLanguage: "ko",
-    ...(reviewer ? { reviewedBy: { "@type": "Physician", name: reviewer.split("(")[0] } } : {}),
-    publisher: { "@type": "MedicalClinic", name: CLINIC.name, url: CLINIC.site } };
+    ...(reviewer ? { reviewedBy: doctorRef(reviewer.split("(")[0]) } : {}),
+    publisher: clinicRef() };
 }
 
 export const FEED = { "application/rss+xml": [{ url: "/feed.xml", title: `${CLINIC.name} 건강정보·칼럼` }] };
