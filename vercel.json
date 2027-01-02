@@ -114,12 +114,12 @@
     },
     {
       "source": "/pediatric-care",
-      "destination": "/ent/",
+      "destination": "/ent/general/",
       "permanent": true
     },
     {
       "source": "/pediatric-care/",
-      "destination": "/ent/",
+      "destination": "/ent/general/",
       "permanent": true
     },
     {
