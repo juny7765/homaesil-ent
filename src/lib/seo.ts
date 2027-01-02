@@ -81,7 +81,7 @@ const MAIN_META: Partial<Record<TrackKey, { title: string; description: string }
 
 /** 기타 페이지 제목·설명 */
 const PAGE_META: Record<string, { title: string; description: string }> = {
-  about: { title: "병원소개 | 수원 호매실 이비인후과 의료진·진료 방향·언론보도", description: `수원 권선구 호매실 ${CLINIC.name} 병원소개. 이유재 대표원장과 박중수 원장(이비인후과 전문의), 김수현 원장(소아청소년과 전문의)의 의료진 소개와 진료 방향, 장비와 공간, 언론보도를 안내합니다.` },
+  about: { title: "병원소개 | 수원 호매실 이비인후과 의료진·진료 방향·병원 공간", description: `수원 권선구 호매실 ${CLINIC.name} 병원소개. 이유재 대표원장과 박중수 원장(이비인후과 전문의), 김수현 원장(소아청소년과 전문의)의 학력·경력과 요일별 진료 일정, 진료 방향, 장비와 공간을 안내합니다.` },
   visit: { title: "진료 및 방문안내 | 진료시간·예약·오시는 길·주차", description: `${CLINIC.name} 진료시간과 휴진 안내, 예약 방법, 오시는 길과 주차 안내. 진료시간: ${CLINIC.hours.join(", ")}. 대표번호 ${CLINIC.tel}.` },
   health: { title: "건강정보 | 수면·어지럼증·성장·귀코목 질문과 답, 칼럼", description: `수원 호매실 ${CLINIC.name} 전문의가 검토한 건강정보. 코골이·수면무호흡, 어지럼증, 소아 성장, 귀·코·목 질환에 대한 질문과 답, 건강 칼럼과 병원 공지사항을 한곳에서 보실 수 있습니다. 진료 전 궁금한 점을 미리 확인해 보세요.` },
   tour: { title: "병원 둘러보기 | 수면센터·검사실·수술실·진료실", description: `${CLINIC.name}의 공간 안내입니다. 내부 전경, 진료실과 내시경, 청력 부스와 X-ray 검사실, 수술실, 수면센터의 1인 검사실·판독실까지 환자분이 이용하시는 공간을 구역별로 소개합니다.` },
