@@ -11,8 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, notices] = await Promise.all([getPosts(), getNotices()]);
   const latest = (days: string[]) => days.sort().at(-1);
   const lists: Record<string, string | undefined> = {
-    "/health/": latest([...posts.filter((p) => p.track !== "column").map((p) => p.published_at), ...notices.map((n) => n.published_at)]),
-    "/column/": latest(posts.filter((p) => p.track === "column").map((p) => p.published_at)),
+    "/health/": latest([...posts.filter((p) => p.track !== "column").map(postModified), ...notices.map((n) => n.published_at)]),
+    "/column/": latest(posts.filter((p) => p.track === "column").map(postModified)),
   };
   const entry = (url: string, day?: string) => ({ url: CLINIC.site + url, ...(day ? { lastModified: kstDate(day) } : {}) });
   return [

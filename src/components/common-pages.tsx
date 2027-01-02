@@ -275,7 +275,7 @@ export async function PostPage({ post }: { post: Awaited<ReturnType<typeof getPo
           {toc.length > 1 && <Toc items={toc} />}
           <div className="col-main">
             {th && <img className="col-hero" src={th.src} alt={post.title} width={1200} height={675} fetchPriority="high" />}<div className="prose" dangerouslySetInnerHTML={{ __html: body }} />
-            {main && <div className="actions"><Btn href={main}>{named[0] ? `${named[0][0]} 안내 보기` : "관련 진료 페이지 보기"}</Btn><Btn href="/visit/" kind="s">진료 예약·문의</Btn></div>}
+            {main && <div className="actions"><Btn href={main}>{main === "/sleep/selfcheck/" ? "수면무호흡증 자가진단 하러 가기" : named[0] ? `${named[0][0]} 안내 보기` : "관련 진료 페이지 보기"}</Btn><Btn href="/visit/" kind="s">진료 예약·문의</Btn></div>}
           </div>
         </div>
       </Section>
