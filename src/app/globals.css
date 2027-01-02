@@ -446,3 +446,11 @@ a.press-card:hover .press-img img { transform: scale(1.04); }
 .sc-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 24px 28px; border-radius: 18px; background: var(--soft); border: 1px solid var(--line); }
 .sc-banner b { display: block; font-size: 19px; margin-bottom: 4px; }
 .sc-banner span { font-size: 15px; color: var(--ink2); }
+
+/* 관련 글 제목 목록(진료 페이지·글 아래) */
+.plist-t { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.plist li { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); }
+.plist li span { font-size: 13px; font-weight: 700; color: var(--brand); }
+.plist li a { padding: 14px 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.plist li a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }

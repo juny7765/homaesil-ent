@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { CLINIC, DOCS, MAPS } from "@/lib/content";
+import { CLINIC, DOCS, MAPS, PAGES } from "@/lib/content";
+import { pagesFor, siblingsFor } from "@/lib/related";
 import { HealthBoard } from "./health-board";
+import { PostLinks } from "./post-links";
 import { Toc } from "./toc";
 import { colThumb, getNotices, getPosts, getPress, HEALTH_ORDER, TRACK_LABEL } from "@/lib/cms";
-import { Btn, Card, Eyebrow, Faq, Grid, H2, Section, Table, TrackCards, Visit } from "./ui";
+import { Btn, Card, Chips, Eyebrow, Faq, Grid, H2, Section, Table, TrackCards, Visit } from "./ui";
 
 const SCHED: Record<string, string[][]> = {
   lee: [["오전", "○", "○", "○", "휴무", "○", "○", "2·4주"], ["오후", "○", "○", "○", "휴무", "○", "-", "-"]],
@@ -33,7 +35,7 @@ export async function About() {
       </div></section>
       <Section id="doctors"><H2>진료하는 의료진</H2>
         <div className="docs2">{(Object.keys(DOCS) as (keyof typeof DOCS)[]).map((k) => { const d = DOCS[k]; return (
-          <div className="doc2" key={k}>
+          <div className="doc2" key={k} id={k}>
             <img src={`/img/doc_${k}.webp`} alt={`${d.name} 프로필`} width={480} height={600} loading="lazy" />
             <div className="body">
               <b>{d.name}</b><div className="spec">{d.spec}</div><div className="tr">담당 · {d.tracks}</div>
@@ -246,7 +248,14 @@ export async function Health() {
   );
 }
 
-export function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[number] }) {
+/** 진료 페이지 이름(링크 글자에 쓴다) */
+const pageName = (url: string) => (url === "/sleep/selfcheck/" ? "수면무호흡증 자가진단" : PAGES.find((p) => p.url === url)?.title);
+
+export async function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[number] }) {
+  // 이 글과 이어지는 진료 페이지(구체적인 페이지 먼저)와 같은 주제의 다른 글
+  const pages = pagesFor(post.slug, post.link); const more = siblingsFor(post.slug, pages, await getPosts());
+  const named = pages.map((u) => [pageName(u), u] as const).filter((x): x is [string, string] => !!x[0]);
+  const main = named[0]?.[1] ?? post.link;
   const th = post.track === "column" ? colThumb(post.slug) : null;
   // 칼럼: 본문 소제목(h2)에 번호 id를 달아 왼쪽 목차와 연결
   const toc: { id: string; text: string }[] = [];
@@ -266,11 +275,12 @@ export function PostPage({ post }: { post: Awaited<ReturnType<typeof getPosts>>[
           {toc.length > 1 && <Toc items={toc} />}
           <div className="col-main">
             {th && <img className="col-hero" src={th.src} alt={post.title} width={1200} height={675} fetchPriority="high" />}<div className="prose" dangerouslySetInnerHTML={{ __html: body }} />
-            {post.link && <div className="actions"><Btn href={post.link}>관련 진료 페이지 보기</Btn><Btn href="/visit/" kind="s">진료 예약·문의</Btn></div>}
+            {main && <div className="actions"><Btn href={main}>{named[0] ? `${named[0][0]} 안내 보기` : "관련 진료 페이지 보기"}</Btn><Btn href="/visit/" kind="s">진료 예약·문의</Btn></div>}
           </div>
         </div>
       </Section>
-      <Section alt><H2>관련 진료로 이동</H2><TrackCards /></Section>
+      {more.length > 0 && <Section alt><H2>함께 보면 좋은 글</H2><PostLinks posts={more} /></Section>}
+      <Section alt={!more.length}><H2>관련 진료로 이동</H2>{named.length > 1 && <div className="actions"><Chips items={named.slice(1, 4)} /></div>}<TrackCards /></Section>
     </>
   );
 }

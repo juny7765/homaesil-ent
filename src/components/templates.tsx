@@ -4,6 +4,7 @@ import { MAIN, TRACKS, TrackKey, SubPage, href, hubHref, REVIEWER, CLINIC, ORDER
 import { HOME_FAQ, HOME_INTRO, HOME_FOR, HOME_DOCS, HOME_LOCATION, SLEEP_TEST_QA, SLEEP_INSURANCE_QA, SLEEP_INSURANCE_SRC } from "@/lib/seo";
 import { LOCAL } from "@/lib/local";
 import { TRACK_LABEL, type Post } from "@/lib/cms";
+import { PostLinks } from "./post-links";
 import { PressRail } from "./press-rail";
 import PRESS from "@/data/press.json";
 import fs from "node:fs";
@@ -18,8 +19,14 @@ function LocalGuide({ url, alt }: { url: string; alt?: boolean }) {
   return <Section alt={alt} id="guide"><H2>{g.title}</H2><Grid cols={4}>{g.cards.map(([a, b, h]) => <Card key={a} title={a} body={b} href={h} />)}</Grid></Section>;
 }
 
+/** 진료 페이지 아래의 관련 건강정보·칼럼(연결표: lib/related.ts) */
+function PagePosts({ title, posts }: { title: string; posts: Post[] }) {
+  if (!posts.length) return null;
+  return <div><h3 className="plist-t">{title}</h3><PostLinks posts={posts} /></div>;
+}
+
 /* ---------- 전용 메인 ---------- */
-export function TrackMain({ k }: { k: TrackKey }) {
+export function TrackMain({ k, posts = [] }: { k: TrackKey; posts?: Post[] }) {
   const m = MAIN[k]; const t = TRACKS[k]; const local = LOCAL[t.url];
   const lastAlt = k === "sleep" && PRESS_READY; // 마지막 두 구역의 바탕색 순서
   return (
@@ -58,14 +65,14 @@ export function TrackMain({ k }: { k: TrackKey }) {
       )}
       {k === "sleep" && <section className="section" style={{ paddingTop: 0, paddingBottom: 56 }}><div className="wrap"><SelfcheckBanner /></div></section>}
       <LocalGuide url={t.url} alt />
-      <Section alt={!local && !lastAlt}><H2>{t.short} 진료 전 자주 묻는 질문</H2><Faq items={m.faq} reviewer={REVIEWER[k]} /></Section>
+      <Section alt={!local && !lastAlt}><H2>{t.short} 진료 전 자주 묻는 질문</H2><Faq items={m.faq} reviewer={REVIEWER[k]} /><PagePosts title={`${t.name} 건강정보와 칼럼`} posts={posts} /></Section>
       <Section alt={!!local || lastAlt}><H2>진료시간과 방문 안내</H2><Visit /></Section>
     </>
   );
 }
 
 /* ---------- 서브 (A 질환 / B 검사 / C 치료 / D 소아·연계 / H 허브) ---------- */
-export function SubTemplate({ track, page, url, parent }: { track: TrackKey; page: SubPage; url: string; parent?: { name: string; href: string } }) {
+export function SubTemplate({ track, page, url, parent, posts = [] }: { track: TrackKey; page: SubPage; url: string; parent?: { name: string; href: string }; posts?: Post[] }) {
   const { slug, title, kind, data: d } = page; const t = TRACKS[track];
   const video: [string, string] | undefined = d.video;
   const hasPoster = true;
@@ -109,7 +116,7 @@ export function SubTemplate({ track, page, url, parent }: { track: TrackKey; pag
       {LOCAL[url] && <LocalGuide url={url} alt={alt()} />}
       <Section alt={alt()}><H2>진료하는 의료진</H2><Doctors track={track} slug={slug} /></Section>
       {(url === "/sleep/snoring/" || url === "/sleep/psg/") && <section className="section" style={{ paddingTop: 0, paddingBottom: 56 }}><div className="wrap"><SelfcheckBanner /></div></section>}
-      <Section alt={alt()}><H2>자주 묻는 질문</H2><Faq items={d.faq} reviewer={REVIEWER[track]} /></Section>
+      <Section alt={alt()}><H2>자주 묻는 질문</H2><Faq items={d.faq} reviewer={REVIEWER[track]} /><PagePosts title={`${title} 관련 건강정보`} posts={posts} /></Section>
       {d.notice && <div className="wrap" style={{ paddingBottom: 24 }}><div className="notice">{d.notice}</div></div>}
       <Section alt={alt()}><H2>관련 진료</H2><Chips items={(d.rel as [string, string][]).map(([a, h]) => [a, href(h)])} /><Visit /></Section>
     </>
